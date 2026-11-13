@@ -61,20 +61,6 @@
       "isArray": true
     },
     {
-      "logicalName": "ss",
-      "physicalName": "RowSelect",
-      "baseType": "Number(4)",
-      "dataType": "INTEGER(4)",
-      "isArray": false
-    },
-    {
-      "logicalName": "",
-      "physicalName": "RowSelects",
-      "baseType": "Number(4)",
-      "dataType": "INTEGER(4)",
-      "isArray": true
-    },
-    {
       "logicalName": "メッセージStruct",
       "physicalName": "rsMessage",
       "baseType": "Message",
@@ -210,7 +196,7 @@
                       "children": [
                         {
                           "kind": "PopupParameter",
-                          "physicalName": "UserCD",
+                          "physicalName": "pioUserCd",
                           "logicalName": "inout：String",
                           "partType": "Text",
                           "required": false,
@@ -225,7 +211,7 @@
                         },
                         {
                           "kind": "PopupParameter",
-                          "physicalName": "UserNm",
+                          "physicalName": "poUserNm",
                           "logicalName": "out：String",
                           "partType": "Text",
                           "required": false,

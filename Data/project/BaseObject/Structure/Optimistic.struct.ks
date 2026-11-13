@@ -150,8 +150,8 @@
       "isArray": false
     },
     {
-      "logicalName": "更新日時の列",
-      "physicalName": "UpdateColumn",
+      "logicalName": "更新回数の列",
+      "physicalName": "VersionColumn",
       "baseType": "String(50)",
       "dataType": "VARCHAR(50)",
       "isArray": false
@@ -164,17 +164,17 @@
       "isArray": false
     },
     {
-      "logicalName": "読んだときの更新日時",
-      "physicalName": "ReadDate",
-      "baseType": "DateTime(3)",
-      "dataType": "DATETIME(3)",
+      "logicalName": "読んだときの更新回数",
+      "physicalName": "ReadVersion",
+      "baseType": "Number(18)",
+      "dataType": "BIGINT(18)",
       "isArray": false
     },
     {
-      "logicalName": "今の更新日時（OptimisticCheck が入れる）",
-      "physicalName": "CurrentDate",
-      "baseType": "DateTime(3)",
-      "dataType": "DATETIME(3)",
+      "logicalName": "今の更新回数（OptimisticCheck が入れる。行がない場合は -1）",
+      "physicalName": "CurrentVersion",
+      "baseType": "Number(18)",
+      "dataType": "BIGINT(18)",
       "isArray": false
     },
     {

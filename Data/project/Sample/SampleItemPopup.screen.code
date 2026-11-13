@@ -1,5 +1,5 @@
-// ===== テンプレート「WebPageLayoutForPopup」のコード（BaseLayout でテンプレートを選び直すと置き換わる） =====
-// 画面のイベント（文法は Docoment/语法示例.xlsx）
+// ===== テンプレートのコードここから=====
+// 画面のイベント
 Event Form.Load
     getData
     Log( "Form.Load")
@@ -41,12 +41,13 @@ Event SampleItemItemNm.Change
     Log( "ItemNm.Change")
 End Event
 
+// ===== テンプレートのコードここまで =====
+
 // 捕まえていないエラー（トランザクションは rollback 済み）
 Event Form.Error(ex)
     CommonError.Call(ex)
 End Event
-// ===== テンプレートのコードここまで =====
 
-Event btnEnter.Click
+Event btnBack.Click
     Close
 End Event

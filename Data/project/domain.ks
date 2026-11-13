@@ -1,5 +1,5 @@
 {
-  "types": [
+  "domains": [
     {
       "logicalName": "画面モード",
       "physicalName": "TrnMode",
@@ -549,6 +549,15 @@
       "dataType": "String(20)",
       "dbType": "VARCHAR(20)",
       "length": 20,
+      "scale": null,
+      "isEnum": false
+    },
+    {
+      "logicalName": "更新回数",
+      "physicalName": "UpdateCount",
+      "dataType": "Number(9)",
+      "dbType": "INT",
+      "length": 9,
       "scale": null,
       "isEnum": false
     }

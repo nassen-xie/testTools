@@ -1,0 +1,4 @@
+{
+  "name": "Master",
+  "caption": "マスタ"
+}

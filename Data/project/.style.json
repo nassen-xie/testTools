@@ -2,11 +2,15 @@
   "name": "standard",
   "version": "1.0",
   "files": {
-    "BaseObjectCustomized\\WebPageTemplates\\WebPageLayoutForDetail.template.ks": "749B468AF9D03A563BDE8FF23BF527847A28C88B492FF70213C85902308EAAF1",
-    "BaseObjectCustomized\\WebPageTemplates\\WebPageLayoutForList.template.ks": "1B1D473726DBE67C0D535F571A22500520DE9FCADBF0EDBE4516DC3D44069D6E",
-    "BaseObjectCustomized\\WebPageTemplates\\WebPageLayoutForPopup.template.ks": "B4B82ABCFCB94D02BDE739199A9081ABB531FF3ADC880CBC90DECE0133B664D7",
-    "BaseObjectCustomized\\WebPageTemplates\\WebPageLayoutForUsually.template.ks": "41F2774BE3081969509522879BDC148966153AE32CEB55AD880C6928E0C731C1",
-    "BaseObject\\BaseStylesheet\\BaseStylesheet.css": "BFC5C53121071BF37CBD9C4275BABA75B8B84D354F0F46E293C99765F9321F22",
-    "BaseObject\\WebPageBaseTemplates\\WebPageBaseLayout.tpl": "151D0218E2403300AEF62C0CD13FC4C2B541626EA08E176BC6CC7C90FEAF3B06"
+    "BaseObjectCustomized\\WebPageTemplates\\WebPageLayoutForDetail.template.code": "11939E4C2D3CAB5B78C96921CB38A04BE1F43DF588FF564FA2D53CFA9A41A1FD",
+    "BaseObjectCustomized\\WebPageTemplates\\WebPageLayoutForDetail.template.ks": "634D46ACE08DCE1747141687CCB4FEC327D5860CCAF396B8E876D42EEFA8902E",
+    "BaseObjectCustomized\\WebPageTemplates\\WebPageLayoutForList.template.code": "7210F36426158112903F14371511CBE461CCAD62147F258E105BF43214BD0CCB",
+    "BaseObjectCustomized\\WebPageTemplates\\WebPageLayoutForList.template.ks": "1A17D3335BBE95DBC8A554B97D97CF4F56606D3C5B1E637DB04C8AD3954EBAF3",
+    "BaseObjectCustomized\\WebPageTemplates\\WebPageLayoutForPopup.template.code": "23158F5F2F2BE1E491E4002879E243B9CBE41CE17FDE4049AB3F323CB1AC9548",
+    "BaseObjectCustomized\\WebPageTemplates\\WebPageLayoutForPopup.template.ks": "8433B51EC68892AF744F7F1E78EA31453C84DA366B1B694AC73FE242258B9F35",
+    "BaseObjectCustomized\\WebPageTemplates\\WebPageLayoutForUsually.template.code": "D15AE6B961946A7D185D3F286B3218C360758BE656C97C552F1845D419EAE2AE",
+    "BaseObjectCustomized\\WebPageTemplates\\WebPageLayoutForUsually.template.ks": "399D0BA2635CDFC215B255C2F69B51C3858BA5BF5EC096284CA1E6C1383EDED7",
+    "BaseObject\\BaseStylesheet\\BaseStylesheet.css": "E8BA59BA77581D009E556662F3F86CB3199A3688BA6F73AC7AB2B7BC3E01810B",
+    "BaseObject\\WebPageBaseTemplates\\WebPageBaseLayout.tpl": "0D6958528F692427E4D640D1FDA438F6274DFDA11905AB0A621A0B4A6976E2CF"
   }
 }

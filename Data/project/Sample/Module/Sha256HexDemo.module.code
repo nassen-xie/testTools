@@ -1,0 +1,10 @@
+// Java 型モジュール Sha256Hex（Sample/Module/Sha256Hex.module.java）を、ふつうのモジュールと同じ書き方で呼び出す
+Sub Call
+    Sha256Hex.Call(&Text, &Hex, &Bytes)
+    Log("SHA-256 = " + &Hex + "（" + &Bytes + " バイト）")
+End Sub
+
+// 捕まえていないエラー（処理の後で呼び出し元にエラーを渡す。DB の処理は書けない）
+Event Module.Error(ex)
+    CommonError.Call(ex)
+End Event

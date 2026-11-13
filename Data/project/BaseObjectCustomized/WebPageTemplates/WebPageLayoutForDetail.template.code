@@ -1,6 +1,4 @@
-// テンプレートのコード
-// 画面と同じ名前の Event・Sub・Function は書けません（画面の Form.Load で処理する場合は Sub を作り、画面から呼びます）。
-
+// ===== テンプレートのコードここから=====
 Event Form.Load
 
     &poMessage.SetEmpty()
@@ -14,8 +12,13 @@ Event Form.Load
     Else
         If &piTrnMode = TrnMode.VIEW Then
             SampleEstimate.ReadOnly =True
+            SampleEstimate.ReadOnlyDisplay =ReadOnlyDisplay.Text
             SampleEstimateDetails.ReadOnly =True
+            SampleEstimateDetails.ReadOnlyDisplay =ReadOnlyDisplay.Text
+            btnAdd.Visible = False
+            btnOk.Visible = False
         Else
+
             SampleEstimateEstimateCD.ReadOnly =True
         End If
 
@@ -37,7 +40,12 @@ End Event
 
 // 確定：新規は登録、編集は楽観排他を確かめてから更新、削除は楽観排他を確かめてから削除
 Event btnOk.Click
-
+    // エラーメッセージ初期化
+    &ErrorMsgs.Clear()
+    If RequireCheck Then
+        Msg(&ErrorMsgs)
+        Return
+    End If
     &UserCd = &Session.Get("UserCD")　 //  登録者・更新者
 
     If &piTrnMode = TrnMode.NEW Or &piTrnMode = TrnMode.COPY Then
@@ -51,9 +59,11 @@ Event btnOk.Click
         //             Exit Event
         //        End If
     Else
+        &SampleEstimate.UpdateUserCD = &UserCd
         // 楽観排他
         //         &Info = OptimisticOf(&SampleEstimate)
         //         OptimisticLockingCheck.Call(&Info, &Res, &Message)
+        &Res = True
         If Not &Res Then
             Rollback
             Msg(MsgLevel.Error, &Message)
@@ -63,18 +73,19 @@ Event btnOk.Click
         If &piTrnMode = TrnMode.DEL Then
             // &SampleEstimate.Delete()
         Else
-            //  &SampleEstimate.UpdateUserCD = &UserCd
             // &SampleEstimate.Update()
         End If
     End If
 
     Commit
-    &ErrorMsgs.Add(NewMessage( MsgLevel.Warning, "Commit "))
+    &ErrorMsgs.Add(NewMessage( MsgLevel.Warning, "Commit Warning"))
+    &ErrorMsgs.Add(NewMessage( MsgLevel.Warning, "Commit Warning"))
+    &ErrorMsgs.Add(NewMessage( MsgLevel.Info, "Commit Info"))
+    &ErrorMsgs.Add(NewMessage( MsgLevel.Error, "Commit Error"))
     GlobalEvents.PopupMsg(&ErrorMsgs)
 
     Close
 End Event
-
 Sub getData
     // &SampleEstimate = getEstimate.get(&piEstimateCd)
 
@@ -82,7 +93,7 @@ Sub getData
     &SampleEstimateDetails.Clear()
 
     &SampleEstimate.EstimateCD = "10001" + &i
-    &SampleEstimate.TransactionKbn = "田中　"
+    &SampleEstimate.TransactionKbn = "01"
     &SampleEstimate.EstimateDate = Now
     &SampleEstimate.UserCD= "abcde@google.co.jp"
     &SampleEstimate.CustomerCD = "03-1234-5678"
@@ -91,10 +102,10 @@ Sub getData
         &SampleEstimateDetail.Clear()
         &SampleEstimateDetail.ItemCd = "100" + &i
         &SampleEstimateDetail.ItemNm = "商品名" + &i
-        &SampleEstimateDetail.unit = "Kg"
+        &SampleEstimateDetail.unit = "1"
         &SampleEstimateDetail.CreateDate = Now
-        &SampleEstimateDetail.Quantity = &i + 2
-        &SampleEstimateDetail.Price= &i + 2
+        &SampleEstimateDetail.Quantity = &i*1000 + 2.12
+        &SampleEstimateDetail.Price= &i*1234+ 2.34
         &SampleEstimateDetail.Amount =  &SampleEstimateDetail.Quantity  * &SampleEstimateDetail.Price
         &SampleEstimateDetails.Add(&SampleEstimateDetail)
     Next
@@ -122,4 +133,16 @@ Event btnAdd.Click
     &SampleEstimateDetail.Clear()
     &SampleEstimateDetails.Add(&SampleEstimateDetail)
 End Event
-// ===== テンプレートのコードここまで =====
+
+Function RequireCheck() As Boolean
+
+    If &SampleEstimate.TransactionKbn.IsEmpty Then
+        &ErrorMsgs.Add(NewMessage( MsgLevel.Error, "取引区分 Error"))
+    End If
+    If &SampleEstimate.EstimateDate.IsEmpty Then
+        &ErrorMsgs.Add(NewMessage( MsgLevel.Error, "見積日 Error"))
+    End If
+
+    Return &ErrorMsgs.Count >0
+
+End Function

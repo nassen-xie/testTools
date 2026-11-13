@@ -51,6 +51,15 @@
       "type": "DelFlg"
     },
     {
+      "logicalName": "更新回数",
+      "physicalName": "MST00001_UpdateCount",
+      "dataType": "Number(9)",
+      "length": 9,
+      "scale": null,
+      "isEnum": false,
+      "type": "UpdateCount"
+    },
+    {
       "logicalName": "作成者",
       "physicalName": "MST00001_CreateUserCD",
       "dataType": "String(10)",
@@ -162,6 +171,15 @@
         { "cd": "Del", "value": "1", "name": "輸出" }
       ],
       "type": "DelFlg"
+    },
+    {
+      "logicalName": "更新回数",
+      "physicalName": "MST00002_UpdateCount",
+      "dataType": "Number(9)",
+      "length": 9,
+      "scale": null,
+      "isEnum": false,
+      "type": "UpdateCount"
     },
     {
       "logicalName": "作成者",
@@ -284,6 +302,15 @@
         { "cd": "Del", "value": "1", "name": "輸出" }
       ],
       "type": "DelFlg"
+    },
+    {
+      "logicalName": "更新回数",
+      "physicalName": "MST00003_UpdateCount",
+      "dataType": "Number(9)",
+      "length": 9,
+      "scale": null,
+      "isEnum": false,
+      "type": "UpdateCount"
     },
     {
       "logicalName": "作成者",
@@ -558,6 +585,15 @@
       "type": "DelFlg"
     },
     {
+      "logicalName": "更新回数",
+      "physicalName": "MST00004_UpdateCount",
+      "dataType": "Number(9)",
+      "length": 9,
+      "scale": null,
+      "isEnum": false,
+      "type": "UpdateCount"
+    },
+    {
       "logicalName": "作成者",
       "physicalName": "MST00004_CreateUserCD",
       "dataType": "String(10)",
@@ -624,6 +660,15 @@
         { "cd": "Del", "value": "1", "name": "輸出" }
       ],
       "type": "DelFlg"
+    },
+    {
+      "logicalName": "更新回数",
+      "physicalName": "MST00005_UpdateCount",
+      "dataType": "Number(9)",
+      "length": 9,
+      "scale": null,
+      "isEnum": false,
+      "type": "UpdateCount"
     },
     {
       "logicalName": "作成者",
@@ -978,6 +1023,15 @@
       "type": "DelFlg"
     },
     {
+      "logicalName": "更新回数",
+      "physicalName": "TAS00001_UpdateCount",
+      "dataType": "Number(9)",
+      "length": 9,
+      "scale": null,
+      "isEnum": false,
+      "type": "UpdateCount"
+    },
+    {
       "logicalName": "作成者",
       "physicalName": "TAS00001_CreateUserCD",
       "dataType": "String(10)",
@@ -1152,6 +1206,15 @@
         { "cd": "Del", "value": "1", "name": "輸出" }
       ],
       "type": "DelFlg"
+    },
+    {
+      "logicalName": "更新回数",
+      "physicalName": "TAS00002_UpdateCount",
+      "dataType": "Number(9)",
+      "length": 9,
+      "scale": null,
+      "isEnum": false,
+      "type": "UpdateCount"
     },
     {
       "logicalName": "作成者",

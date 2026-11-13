@@ -5,31 +5,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title th:replace="${title}">タイトル</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%232563eb'/%3E%3C/svg%3E">
     <link rel="stylesheet" th:href="@{/css/BaseStylesheet.css}"/>
     <link th:replace="~{parts/stylesheets :: links}"/>
+    <script>
+        // サイドメニューの折りたたみ（前の画面の状態）：画面を描く前に html に付ける（開いた状態が一瞬見えるちらつきを防ぐ）
+        try { document.documentElement.dataset.sidebar = window.localStorage.getItem('ks.sidebar.collapsed') === '1' ? 'rail' : 'open'; } catch (error) { }
+    </script>
 </head>
 <body class="min-h-screen bg-slate-100 text-slate-800">
-    <header th:fragment="header" class="sticky top-0 z-50 flex h-14 items-center justify-between border-b border-slate-200 bg-white/95 px-4 backdrop-blur sm:px-6">
+    <header th:fragment="header" class="sticky top-0 z-50 flex h-14 items-center justify-between border-b border-[color:var(--ks-header-border,#e2e8f0)] bg-[color:var(--ks-header-bg,#fff)] px-4 backdrop-blur sm:px-6">
         <div class="flex items-center gap-2 sm:gap-3">
             <button type="button" id="sidebar-collapse" aria-controls="sidebar" aria-expanded="true" aria-label="メニューをたたむ"
-                    class="hidden h-9 w-9 place-items-center rounded-lg text-slate-600 transition hover:bg-slate-100 lg:grid">
+                    class="hidden h-9 w-9 place-items-center rounded-lg text-[color:var(--ks-header-fg,#475569)] transition hover:bg-[color:var(--ks-header-hover,#f1f5f9)] lg:grid">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="3" y="4" width="18" height="16" rx="2"/>
                     <path d="M9 4v16"/>
                 </svg>
             </button>
             <button type="button" id="sidebar-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="メニューを開く"
-                    class="grid h-9 w-9 place-items-center rounded-lg text-slate-600 transition hover:bg-slate-100 lg:hidden">
+                    class="grid h-9 w-9 place-items-center rounded-lg text-[color:var(--ks-header-fg,#475569)] transition hover:bg-[color:var(--ks-header-hover,#f1f5f9)] lg:hidden">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                     <path d="M4 6h16M4 12h16M4 18h16"/>
                 </svg>
             </button>
-            <span class="grid h-8 w-8 place-items-center rounded-lg bg-blue-600 text-sm font-bold text-white">C</span>
-            <span class="hidden text-lg font-bold tracking-tight text-slate-900 sm:inline">CEMシステム</span>
+            <span class="ks-header-logo grid h-[var(--ks-header-logo-height,2rem)] w-[var(--ks-header-logo-width,2rem)] place-items-center rounded-lg bg-[color:var(--ks-header-logo-bg,#2563eb)] text-sm font-bold text-[color:var(--ks-header-logo-fg,#fff)]">C</span>
+            <span class="hidden text-lg font-bold tracking-tight text-[color:var(--ks-header-title,#0f172a)] sm:inline">CEMシステム</span>
         </div>
         <div class="flex items-center gap-3 sm:gap-4">
-            <span class="hidden text-sm text-slate-500 sm:inline" th:if="${session?.UserNM != null and session?.UserNM != ''}" th:text="${session.UserNM}">田中 太郎</span>
+            <span class="hidden text-sm text-[color:var(--ks-header-fg,#475569)] sm:inline" th:if="${session?.UserNM != null and session?.UserNM != ''}" th:text="${session.UserNM}">田中 太郎</span>
             <form th:if="${session?.LoginUsr != null}" th:action="@{/logout}" method="post" class="m-0"><button type="submit" class="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50">ログアウト</button></form>
         </div>
     </header>
@@ -38,17 +41,21 @@
         <div id="sidebar-backdrop" class="fixed inset-0 z-30 hidden bg-slate-900/40 backdrop-blur-sm lg:hidden"></div>
 
         <aside th:fragment="sidebar" id="sidebar"
-               class="fixed inset-y-0 left-0 z-40 w-64 -translate-x-full overflow-y-auto border-r border-slate-200 bg-white px-3 pb-4 pt-20 transition-all duration-200 lg:static lg:z-auto lg:translate-x-0 lg:pt-4">
-            <nav class="space-y-1" aria-label="メインメニュー">
+               class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col overflow-hidden border-r border-[color:var(--ks-sidebar-border,#e2e8f0)] bg-[color:var(--ks-sidebar-bg,#fff)] pl-3 pr-3 pb-2 pt-20 transition-all duration-200 lg:relative lg:z-40 lg:translate-x-0 lg:pt-4">
+            <!--/* メニュー（画面が増えたらこの中だけがスクロールする。下のバージョンは常に一番下） */-->
+            <nav class="min-h-0 flex-1 space-y-1 overflow-y-auto" aria-label="メインメニュー">
                 <a th:href="@{/home}" aria-label="トップ" title="Top"
-                   class="menu-link mb-1 flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition hover:bg-slate-100"
-                   th:classappend="${activeScreen == 'home'} ? 'active bg-blue-50 text-blue-700' : 'text-slate-700'">
-                    <span class="w-5 shrink-0 text-center" aria-hidden="true">🏠</span>
+                   class="menu-link mb-1 flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition hover:bg-[color:var(--ks-sidebar-hover,#f1f5f9)]"
+                   th:classappend="${activeScreen == 'home'} ? 'active bg-[color:var(--ks-sidebar-active-bg,#eff6ff)] text-[color:var(--ks-sidebar-active-fg,#1d4ed8)]' : 'text-[color:var(--ks-sidebar-fg,#334155)]'">
+                    <span data-menu-icon class="grid h-5 w-5 shrink-0 place-items-center" aria-hidden="true">🏠</span>
                     <span data-menu-label class="truncate">Top</span>
                 </a>
                 <th:block th:replace="~{base/WebPageBaseLayout :: menuItems(${sideMenu}, 0)}"></th:block>
             </nav>
-            <div data-menu-label class="mt-8 truncate text-center text-xs text-slate-400">Version: 1.3.1</div>
+            <!--/* バージョン（サイドバーの一番下。折りたたんだときは「Version: 」を省いて番号だけ） */-->
+            <div data-version class="mt-2 shrink-0 truncate border-t border-[color:var(--ks-sidebar-border,#e2e8f0)] pt-2 text-center text-xs text-[color:var(--ks-sidebar-sub,#94a3b8)]">
+                <span data-version-prefix>Version: </span>1.3.1
+            </div>
             <script>
                 document.querySelectorAll('aside .menu-link.active').forEach(function (link) {
                     for (var group = link.closest('details'); group; group = group.parentElement.closest('details')) group.open = true;
@@ -59,11 +66,11 @@
         <th:block th:fragment="menuItems(menuNodes, depth)" th:if="${menuNodes != null}">
             <th:block th:each="item : ${menuNodes}">
                 <details th:if="${!item.children.isEmpty()}" class="group">
-                    <summary data-menu-row class="flex cursor-pointer list-none items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 [&::-webkit-details-marker]:hidden"
+                    <summary data-menu-row class="flex cursor-pointer list-none items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-[color:var(--ks-sidebar-fg,#334155)] transition hover:bg-[color:var(--ks-sidebar-hover,#f1f5f9)] [&::-webkit-details-marker]:hidden"
                              th:title="${item.caption}">
-                        <span class="w-5 shrink-0 text-center" th:text="${item.icon}" aria-hidden="true"></span>
+                        <span data-menu-icon class="grid h-5 w-5 shrink-0 place-items-center" th:text="${item.icon}" aria-hidden="true"></span>
                         <span data-menu-label class="flex-1 truncate" th:text="${item.caption}">グループ</span>
-                        <svg data-menu-chevron class="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <svg data-menu-chevron class="h-4 w-4 shrink-0 text-[color:var(--ks-sidebar-sub,#94a3b8)] transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="m6 9 6 6 6-6"/>
                         </svg>
                     </summary>
@@ -72,10 +79,10 @@
                     </div>
                 </details>
                 <a th:if="${item.children.isEmpty()}" th:href="@{${item.url}}"
-                   data-menu-row class="menu-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition hover:bg-slate-100"
+                   data-menu-row class="menu-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition hover:bg-[color:var(--ks-sidebar-hover,#f1f5f9)]"
                    th:attr="aria-current=${item.key == activeScreen ? 'page' : null}, title=${item.caption}"
-                   th:classappend="${item.key == activeScreen} ? 'active bg-blue-50 font-semibold text-blue-700' : 'text-slate-600 hover:text-slate-900'">
-                    <span class="w-5 shrink-0 text-center" th:text="${item.icon}" aria-hidden="true"></span>
+                   th:classappend="${item.key == activeScreen} ? 'active bg-[color:var(--ks-sidebar-active-bg,#eff6ff)] font-semibold text-[color:var(--ks-sidebar-active-fg,#1d4ed8)]' : 'text-[color:var(--ks-sidebar-fg,#334155)]'">
+                    <span data-menu-icon class="grid h-5 w-5 shrink-0 place-items-center" th:text="${item.icon}" aria-hidden="true"></span>
                     <span data-menu-label class="truncate" th:text="${item.caption}">画面</span>
                     <span data-menu-flyout class="" th:text="${item.caption}">画面</span>
                 </a>
@@ -95,6 +102,9 @@
             const labels = () => sidebar.querySelectorAll('[data-menu-label]');
             const groups = () => sidebar.querySelectorAll('details');
             const apply = collapsed => {
+                // html に付ける（CSS は html[data-sidebar="rail"]。head のスクリプトが画面を描く前に同じ値を付けている）。
+                // app-shell にも付ける（以前の CSS・カスタマイズした CSS のため）
+                document.documentElement.dataset.sidebar = collapsed ? 'rail' : 'open';
                 shell.dataset.sidebar = collapsed ? 'rail' : 'open';
                 button.setAttribute('aria-expanded', String(!collapsed));
                 button.setAttribute('aria-label', collapsed ? 'メニューを開く' : 'メニューをたたむ');

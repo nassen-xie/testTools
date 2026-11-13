@@ -5,7 +5,6 @@
   "noBaseTemplate": true,
   "popup": true,
   "popupWidth": "1200px",
-  "popupHeight": "860px",
   "variables": [
     {
       "logicalName": "担当者コード",
@@ -86,6 +85,35 @@
       "visible": true,
       "children": [
         {
+          "kind": "ButtonGroup",
+          "physicalName": "buttonGroupBack",
+          "logicalName": "ボタン",
+          "partType": "Text",
+          "required": false,
+          "maxLength": 0,
+          "minLength": 0,
+          "options": "",
+          "captionVisible": false,
+          "visible": true,
+          "children": [
+            {
+              "kind": "Button",
+              "physicalName": "btnBack",
+              "logicalName": "戻る",
+              "partType": "Text",
+              "required": false,
+              "maxLength": 0,
+              "minLength": 0,
+              "options": "",
+              "captionVisible": true,
+              "visible": true,
+              "skipValidation": true,
+              "icon": "back",
+              "buttonStyle": "Primary"
+            }
+          ]
+        },
+        {
           "kind": "Panel",
           "physicalName": "SearchPanel",
           "logicalName": "検索条件",
@@ -129,19 +157,6 @@
           ]
         },
         {
-          "kind": "MessageView",
-          "physicalName": "messageView",
-          "logicalName": "メッセージ",
-          "partType": "Text",
-          "required": false,
-          "maxLength": 0,
-          "minLength": 0,
-          "options": "",
-          "captionVisible": false,
-          "visible": true,
-          "collapsed": true
-        },
-        {
           "kind": "DataGrid",
           "physicalName": "SampleUserInfos",
           "logicalName": "ユーザー情報",
@@ -153,6 +168,7 @@
           "options": "",
           "captionVisible": false,
           "visible": true,
+          "rows": 10,
           "children": [
             {
               "kind": "RowNumber",
@@ -245,35 +261,6 @@
                   "visible": true
                 }
               ]
-            }
-          ]
-        },
-        {
-          "kind": "ButtonGroup",
-          "physicalName": "buttonGroup",
-          "logicalName": "ボタン",
-          "partType": "Text",
-          "required": false,
-          "maxLength": 0,
-          "minLength": 0,
-          "options": "",
-          "captionVisible": false,
-          "visible": true,
-          "textAlign": "Center",
-          "verticalAlign": "Center",
-          "children": [
-            {
-              "kind": "Button",
-              "physicalName": "btnEnter",
-              "logicalName": "確定",
-              "partType": "Text",
-              "required": false,
-              "maxLength": 0,
-              "minLength": 0,
-              "options": "",
-              "captionVisible": true,
-              "visible": true,
-              "buttonStyle": "Primary"
             }
           ]
         }

@@ -119,21 +119,8 @@
       "width": "1600px",
       "children": [
         {
-          "kind": "MessageView",
-          "physicalName": "messageView",
-          "logicalName": "メッセージ",
-          "partType": "Text",
-          "required": false,
-          "maxLength": 0,
-          "minLength": 0,
-          "options": "",
-          "captionVisible": true,
-          "visible": true,
-          "collapsed": true
-        },
-        {
           "kind": "Panel",
-          "physicalName": "panel1",
+          "physicalName": "panel",
           "logicalName": "パネル",
           "partType": "Text",
           "required": false,
@@ -158,41 +145,10 @@
               "options": "",
               "captionVisible": true,
               "captionPercentage": "25%",
-              "visible": true
-            },
-            {
-              "kind": "RadioButton",
-              "physicalName": "radio2",
-              "logicalName": "選択肢2",
-              "partType": "Text",
-              "required": false,
-              "maxLength": 0,
-              "minLength": 0,
-              "options": "",
-              "captionVisible": true,
               "visible": true,
-              "groupName": "radiogroup",
-              "value": "02",
-              "groupCaption": "sssss",
-              "groupCaptionPercentage": "25%",
-              "checked": true
-            },
-            {
-              "kind": "RadioButton",
-              "physicalName": "radio",
-              "logicalName": "選択肢1",
-              "partType": "Text",
-              "required": false,
-              "maxLength": 0,
-              "minLength": 0,
-              "options": "",
-              "captionVisible": true,
-              "visible": true,
-              "groupName": "radiogroup",
-              "value": "01",
-              "groupCaption": "sssss",
-              "groupCaptionPercentage": "25%",
-              "checked": true
+              "optionsProvider": "MST00001DP",
+              "optionsProviderParameters": "CategoryCD=KsCATEGORYCD100",
+              "enumDisplay": "ValueName"
             },
             {
               "kind": "Variable",
@@ -315,81 +271,6 @@
                       "children": [
                         {
                           "kind": "PopupParameter",
-                          "physicalName": "UserCD",
-                          "logicalName": "inout：String",
-                          "partType": "Text",
-                          "required": false,
-                          "maxLength": 0,
-                          "minLength": 0,
-                          "options": "",
-                          "captionVisible": true,
-                          "visible": true,
-                          "direction": "inout",
-                          "parameterType": "String",
-                          "parameterVariable": "UserCD"
-                        },
-                        {
-                          "kind": "PopupParameter",
-                          "physicalName": "UserNm",
-                          "logicalName": "out：String",
-                          "partType": "Text",
-                          "required": false,
-                          "maxLength": 0,
-                          "minLength": 0,
-                          "options": "",
-                          "captionVisible": true,
-                          "visible": true,
-                          "direction": "out",
-                          "parameterType": "String",
-                          "parameterVariable": "UserCD"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "Variable",
-              "physicalName": "UserCD2",
-              "logicalName": "ユーザコード",
-              "variable": "UserCD2",
-              "partType": "Text",
-              "required": false,
-              "maxLength": 10,
-              "minLength": 0,
-              "options": "",
-              "captionVisible": true,
-              "captionPercentage": "25%",
-              "visible": true,
-              "children": [
-                {
-                  "kind": "PopupScreen",
-                  "physicalName": "SampleUserPopup",
-                  "logicalName": "ユーザ選択画面",
-                  "partType": "Text",
-                  "required": false,
-                  "maxLength": 0,
-                  "minLength": 0,
-                  "options": "",
-                  "captionVisible": true,
-                  "visible": true,
-                  "popupScreen": "SampleUserPopup",
-                  "children": [
-                    {
-                      "kind": "PopupParameters",
-                      "physicalName": "Parameters",
-                      "logicalName": "引数",
-                      "partType": "Text",
-                      "required": false,
-                      "maxLength": 0,
-                      "minLength": 0,
-                      "options": "",
-                      "captionVisible": true,
-                      "visible": true,
-                      "children": [
-                        {
-                          "kind": "PopupParameter",
                           "physicalName": "pioUserCd",
                           "logicalName": "inout：String",
                           "partType": "Text",
@@ -401,7 +282,7 @@
                           "visible": true,
                           "direction": "inout",
                           "parameterType": "String",
-                          "parameterVariable": "UserCD2"
+                          "parameterVariable": "UserCD"
                         },
                         {
                           "kind": "PopupParameter",
@@ -440,7 +321,7 @@
             },
             {
               "kind": "ButtonGroup",
-              "physicalName": "buttonGroup2",
+              "physicalName": "buttonGroup",
               "logicalName": "ボタン",
               "partType": "Text",
               "required": false,
@@ -453,7 +334,7 @@
               "children": [
                 {
                   "kind": "Button",
-                  "physicalName": "btnSearch1",
+                  "physicalName": "btnSearch",
                   "logicalName": "検索",
                   "partType": "Text",
                   "required": false,
@@ -467,7 +348,7 @@
                 },
                 {
                   "kind": "Button",
-                  "physicalName": "btnClear1",
+                  "physicalName": "btnClear",
                   "logicalName": "クリア",
                   "partType": "Text",
                   "required": false,
@@ -481,7 +362,7 @@
                 },
                 {
                   "kind": "Button",
-                  "physicalName": "btnNew1",
+                  "physicalName": "btnNew",
                   "logicalName": "新規作成",
                   "partType": "Text",
                   "required": false,
@@ -495,7 +376,7 @@
                 },
                 {
                   "kind": "Button",
-                  "physicalName": "btnExport1",
+                  "physicalName": "btnExport",
                   "logicalName": "Export",
                   "partType": "Text",
                   "required": false,
@@ -508,20 +389,6 @@
                   "icon": "save"
                 }
               ]
-            },
-            {
-              "kind": "Variable",
-              "physicalName": "DelFlg",
-              "logicalName": "dddd",
-              "variable": "DelFlg",
-              "partType": "Radio",
-              "required": false,
-              "maxLength": 0,
-              "minLength": 0,
-              "options": "",
-              "captionVisible": true,
-              "captionPercentage": "25%",
-              "visible": true
             }
           ]
         },
@@ -767,21 +634,6 @@
                   "skipValidation": true,
                   "icon": "delete",
                   "iconOnly": true
-                },
-                {
-                  "kind": "Button",
-                  "physicalName": "btn",
-                  "logicalName": "ボタン",
-                  "partType": "Text",
-                  "required": false,
-                  "maxLength": 0,
-                  "minLength": 0,
-                  "options": "",
-                  "captionVisible": true,
-                  "visible": true,
-                  "skipValidation": true,
-                  "icon": "clear",
-                  "iconOnly": true
                 }
               ]
             },
@@ -877,6 +729,19 @@
             }
           ],
           "selectedVariable": "RowSelect"
+        },
+        {
+          "kind": "MessageView",
+          "physicalName": "messageView",
+          "logicalName": "メッセージ",
+          "partType": "Text",
+          "required": false,
+          "maxLength": 0,
+          "minLength": 0,
+          "options": "",
+          "captionVisible": true,
+          "visible": true,
+          "collapsed": true
         }
       ]
     }

@@ -167,22 +167,37 @@
           "minLength": 0,
           "options": "",
           "captionVisible": false,
+          "readOnlyDisplay": "Text",
           "visible": true,
           "children": [
             {
-              "kind": "Button",
-              "physicalName": "btnBack",
-              "logicalName": "戻る",
+              "kind": "ButtonGroup",
+              "physicalName": "buttonGroupBack",
+              "logicalName": "ボタン",
               "partType": "Text",
               "required": false,
               "maxLength": 0,
               "minLength": 0,
               "options": "",
-              "captionVisible": true,
+              "captionVisible": false,
               "visible": true,
-              "skipValidation": true,
-              "buttonStyle": "Primary",
-              "icon": "back"
+              "children": [
+                {
+                  "kind": "Button",
+                  "physicalName": "btnBack",
+                  "logicalName": "戻る",
+                  "partType": "Text",
+                  "required": false,
+                  "maxLength": 0,
+                  "minLength": 0,
+                  "options": "",
+                  "captionVisible": true,
+                  "visible": true,
+                  "skipValidation": true,
+                  "icon": "back",
+                  "buttonStyle": "Primary"
+                }
+              ]
             },
             {
               "kind": "Variable",
@@ -195,6 +210,7 @@
               "minLength": 0,
               "options": "",
               "captionVisible": true,
+              "readOnlyDisplay": "Text",
               "visible": true,
               "columns": 3,
               "border": "Show",
@@ -219,13 +235,14 @@
                   "logicalName": "取引区分",
                   "variable": "SampleEstimate.TransactionKbn",
                   "partType": "ComboBox",
-                  "required": false,
+                  "required": true,
                   "maxLength": 2,
                   "minLength": 0,
                   "options": "01=輸入, 02=輸出",
                   "captionVisible": true,
                   "captionPercentage": "25%",
-                  "visible": true
+                  "visible": true,
+                  "allowEmpty": true
                 },
                 {
                   "kind": "Variable",
@@ -233,7 +250,7 @@
                   "logicalName": "見積日",
                   "variable": "SampleEstimate.EstimateDate",
                   "partType": "Date",
-                  "required": false,
+                  "required": true,
                   "maxLength": 0,
                   "minLength": 0,
                   "options": "",
@@ -358,22 +375,50 @@
                   "captionVisible": true,
                   "captionPercentage": "25%",
                   "visible": true
+                },
+                {
+                  "kind": "Variable",
+                  "physicalName": "CreateUserCD",
+                  "logicalName": "登録日時",
+                  "variable": "SampleEstimate.CreateUserCD",
+                  "partType": "Text",
+                  "required": false,
+                  "maxLength": 20,
+                  "minLength": 0,
+                  "options": "",
+                  "captionVisible": true,
+                  "captionPercentage": "25%",
+                  "visible": true
                 }
               ]
             },
             {
-              "kind": "Button",
-              "physicalName": "btnAdd",
-              "logicalName": "行追加",
+              "kind": "ButtonGroup",
+              "physicalName": "buttonGroupAdd",
+              "logicalName": "ボタン",
               "partType": "Text",
               "required": false,
               "maxLength": 0,
               "minLength": 0,
               "options": "",
-              "captionVisible": true,
+              "captionVisible": false,
               "visible": true,
-              "skipValidation": true,
-              "icon": "add"
+              "children": [
+                {
+                  "kind": "Button",
+                  "physicalName": "btnAdd",
+                  "logicalName": "行追加",
+                  "partType": "Text",
+                  "required": false,
+                  "maxLength": 0,
+                  "minLength": 0,
+                  "options": "",
+                  "captionVisible": true,
+                  "visible": true,
+                  "skipValidation": true,
+                  "icon": "add"
+                }
+              ]
             },
             {
               "kind": "DataGrid",
@@ -386,7 +431,10 @@
               "minLength": 0,
               "options": "",
               "captionVisible": true,
+              "readOnlyDisplay": "Text",
               "visible": true,
+              "rows": 10,
+              "arrowNavigation": true,
               "hidePagerTotal": true,
               "hidePagerPageSize": true,
               "hidePagerPages": true,
@@ -496,16 +544,31 @@
                 },
                 {
                   "kind": "Variable",
-                  "physicalName": "CreateDate",
-                  "logicalName": "登録日時",
-                  "variable": "SampleEstimateDetails.CreateDate",
+                  "physicalName": "ReceiptDate",
+                  "logicalName": "入庫日",
+                  "variable": "SampleEstimateDetails.ReceiptDate",
                   "partType": "Date",
                   "required": false,
                   "maxLength": 0,
                   "minLength": 0,
                   "options": "",
                   "captionVisible": true,
-                  "visible": true
+                  "visible": true,
+                  "editable": true
+                },
+                {
+                  "kind": "Variable",
+                  "physicalName": "CreateDate",
+                  "logicalName": "登録日時",
+                  "variable": "SampleEstimateDetails.CreateDate",
+                  "partType": "DateTime",
+                  "required": false,
+                  "maxLength": 0,
+                  "minLength": 0,
+                  "options": "",
+                  "captionVisible": true,
+                  "visible": true,
+                  "editable": true
                 },
                 {
                   "kind": "Variable",
@@ -647,6 +710,27 @@
               ]
             }
           ]
+        },
+        {
+          "kind": "MessageView",
+          "physicalName": "messageView",
+          "logicalName": "メッセージ",
+          "partType": "Text",
+          "required": false,
+          "maxLength": 0,
+          "minLength": 0,
+          "options": "",
+          "captionVisible": true,
+          "visible": false,
+          "foreColor": "#F4F4AF",
+          "backColor": "#731DC9",
+          "fontName": "MS 明朝",
+          "fontSize": "20pt",
+          "bold": true,
+          "italic": true,
+          "underline": true,
+          "strikeout": true,
+          "keepMessages": true
         }
       ]
     }

@@ -101,10 +101,24 @@
       "notNull": false,
       "primaryKeyOrder": null,
       "default": "0",
-      "remarks": null
+      "remarks": null,
+      "role": "DeleteFlag"
     },
     {
       "no": 9,
+      "logicalName": "更新回数",
+      "physicalName": "MST00002_UpdateCount",
+      "baseType": "UpdateCount",
+      "dataType": "Number(9)",
+      "dbType": "INT",
+      "notNull": false,
+      "primaryKeyOrder": null,
+      "default": "0",
+      "remarks": null,
+      "role": "Version"
+    },
+    {
+      "no": 10,
       "logicalName": "作成者",
       "physicalName": "MST00002_CreateUserCD",
       "baseType": "UserCD",
@@ -113,10 +127,11 @@
       "notNull": false,
       "primaryKeyOrder": null,
       "default": null,
-      "remarks": null
+      "remarks": null,
+      "role": "CreateUser"
     },
     {
-      "no": 10,
+      "no": 11,
       "logicalName": "作成日時",
       "physicalName": "MST00002_CreateDate",
       "baseType": "DateTime3",
@@ -125,10 +140,11 @@
       "notNull": false,
       "primaryKeyOrder": null,
       "default": "Sysdate",
-      "remarks": null
+      "remarks": null,
+      "role": "CreateDate"
     },
     {
-      "no": 11,
+      "no": 12,
       "logicalName": "更新者",
       "physicalName": "MST00002_UpdateUserCD",
       "baseType": "UserCD",
@@ -137,10 +153,11 @@
       "notNull": false,
       "primaryKeyOrder": null,
       "default": null,
-      "remarks": null
+      "remarks": null,
+      "role": "UpdateUser"
     },
     {
-      "no": 12,
+      "no": 13,
       "logicalName": "更新日時",
       "physicalName": "MST00002_UpdateDate",
       "baseType": "DateTime3",
@@ -149,7 +166,8 @@
       "notNull": false,
       "primaryKeyOrder": null,
       "default": "Sysdate",
-      "remarks": null
+      "remarks": null,
+      "role": "UpdateDate"
     }
   ],
   "references": [
@@ -193,7 +211,7 @@
   ],
   "ddlHistory": [
     {
-      "createdAt": "2026-10-18T15:49:26.3063223+09:00",
+      "createdAt": "2026-11-10T17:19:24.1103716+09:00",
       "kind": "create",
       "dbKind": "Oracle",
       "ddl": [
@@ -208,6 +226,7 @@
         "    MST00002_UserRole CHAR(10) NOT NULL,",
         "    MST00002_SectionCD CHAR(10) NOT NULL,",
         "    MST00002_DelFlg CHAR(1) DEFAULT 0,",
+        "    MST00002_UpdateCount INT DEFAULT 0 NOT NULL,",
         "    MST00002_CreateUserCD CHAR(10),",
         "    MST00002_CreateDate TIMESTAMP(3) DEFAULT Sysdate,",
         "    MST00002_UpdateUserCD CHAR(10),",
@@ -232,6 +251,8 @@
         "COMMENT ON COLUMN MST00002.MST00002_SectionCD IS '部署コード';",
         "",
         "COMMENT ON COLUMN MST00002.MST00002_DelFlg IS '削除フラグ';",
+        "",
+        "COMMENT ON COLUMN MST00002.MST00002_UpdateCount IS '更新回数';",
         "",
         "COMMENT ON COLUMN MST00002.MST00002_CreateUserCD IS '作成者';",
         "",
@@ -287,6 +308,12 @@
             "default": "0"
           },
           {
+            "physicalName": "MST00002_UpdateCount",
+            "dataType": "INT",
+            "notNull": true,
+            "default": "0"
+          },
+          {
             "physicalName": "MST00002_CreateUserCD",
             "dataType": "CHAR(10)",
             "notNull": false
@@ -309,7 +336,7 @@
             "default": "Sysdate"
           }
         ],
-        "executedAt": "2026-10-18T15:49:26.3063479+09:00"
+        "executedAt": "2026-11-10T17:19:24.1103854+09:00"
       }
     }
   ]

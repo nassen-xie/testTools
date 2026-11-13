@@ -595,27 +595,41 @@
     background: var(--color-slate-100);
   }
 }
-#app-shell[data-sidebar="rail"] #sidebar {
+html[data-sidebar="rail"] #sidebar {
   width: 4.5rem;
   padding-left: 0.5rem;
   padding-right: 0.5rem;
 }
-#app-shell[data-sidebar="rail"] #sidebar [data-menu-label], #app-shell[data-sidebar="rail"] #sidebar [data-menu-chevron] {
+html[data-sidebar="rail"] #sidebar [data-menu-label], html[data-sidebar="rail"] #sidebar [data-menu-chevron] {
   display: none;
 }
-#app-shell[data-sidebar="rail"] #sidebar [data-menu-row] {
+html[data-sidebar="rail"] #sidebar [data-menu-row] {
   position: relative;
   justify-content: center;
   padding-left: 0;
   padding-right: 0;
 }
-#app-shell[data-sidebar="rail"] #sidebar details {
+html[data-sidebar="rail"] #sidebar [data-menu-icon] {
+  display: grid;
+  width: 1.25rem;
+  height: 1.25rem;
+  place-items: center;
+  line-height: 1;
+  text-align: center;
+}
+@media (min-width: 64rem) {
+  html[data-sidebar="rail"] #sidebar {
+    position: relative;
+    z-index: 40;
+  }
+}
+html[data-sidebar="rail"] #sidebar details {
   position: relative;
 }
-#app-shell[data-sidebar="rail"] #sidebar details:not(:hover) > div {
+html[data-sidebar="rail"] #sidebar details:not(:hover) > div {
   display: none;
 }
-#app-shell[data-sidebar="rail"] #sidebar details > div {
+html[data-sidebar="rail"] #sidebar details > div {
   position: absolute;
   left: 100%;
   top: 0;
@@ -628,15 +642,15 @@
   border: 1px solid var(--color-slate-200);
   box-shadow: 0 10px 25px rgb(15 23 42 / 0.15);
 }
-#app-shell[data-sidebar="rail"] #sidebar details > div [data-menu-label] {
+html[data-sidebar="rail"] #sidebar details > div [data-menu-label] {
   display: block;
 }
-#app-shell[data-sidebar="rail"] #sidebar details > div [data-menu-row] {
+html[data-sidebar="rail"] #sidebar details > div [data-menu-row] {
   justify-content: flex-start;
   padding-left: 0.75rem;
   padding-right: 0.75rem;
 }
-#app-shell[data-sidebar="rail"] #sidebar [data-menu-flyout] {
+html[data-sidebar="rail"] #sidebar [data-menu-flyout] {
   display: none;
   position: absolute;
   left: 100%;
@@ -654,19 +668,30 @@
   font-size: 0.8125rem;
   white-space: nowrap;
 }
-#app-shell[data-sidebar="rail"] #sidebar [data-menu-row]:hover [data-menu-flyout] {
+html[data-sidebar="rail"] #sidebar [data-menu-row]:hover [data-menu-flyout] {
   display: block;
 }
-#app-shell[data-sidebar="rail"] #sidebar {
+html[data-sidebar="rail"] #sidebar {
   overflow: visible;
+}
+html[data-sidebar="rail"] #sidebar nav {
+  overflow: visible;
+}
+html[data-sidebar="rail"] #sidebar [data-version] {
+  padding-top: 0.375rem;
+  font-size: 0.625rem;
+  line-height: 1rem;
+}
+html[data-sidebar="rail"] #sidebar [data-version-prefix] {
+  display: none;
 }
 #sidebar [data-menu-flyout] {
   display: none;
 }
-#app-shell[data-sidebar="rail"] #sidebar [data-menu-row]:hover [data-menu-flyout] {
+html[data-sidebar="rail"] #sidebar [data-menu-row]:hover [data-menu-flyout] {
   display: block;
 }
-#app-shell[data-sidebar="rail"] #sidebar [data-menu-flyout]::before, #app-shell[data-sidebar="rail"] #sidebar details > div::before {
+html[data-sidebar="rail"] #sidebar [data-menu-flyout]::before, html[data-sidebar="rail"] #sidebar details > div::before {
   content: "";
   position: absolute;
   left: -0.75rem;
@@ -674,7 +699,7 @@
   bottom: 0;
   width: 0.75rem;
 }
-#app-shell[data-sidebar="rail"] #sidebar details > div {
+html[data-sidebar="rail"] #sidebar details > div {
   display: block;
 }
 @layer components {
@@ -715,6 +740,38 @@
   .ks-select option {
     color: #606266;
   }
+}
+:root {
+  --ks-chart-1: #2563eb;
+  --ks-chart-2: #14b8a6;
+  --ks-chart-3: #f59e0b;
+  --ks-chart-4: #ec4899;
+  --ks-chart-5: #8b5cf6;
+  --ks-chart-6: #06b6d4;
+  --ks-chart-7: #84cc16;
+  --ks-chart-8: #f97316;
+  --ks-chart-text: #0f172a;
+  --ks-chart-muted: #8493a8;
+  --ks-chart-grid: #eef3fa;
+  --ks-chart-axis: #cbd5e1;
+  --ks-chart-panel: #ffffff;
+  --ks-chart-tooltip-bg: #0f172a;
+  --ks-chart-tooltip-text: #ffffff;
+  --ks-chart-tooltip-border: transparent;
+  --ks-chart-font-size: 11px;
+  --ks-chart-bar-radius: 6px;
+  --ks-chart-line-width: 2.2;
+  --ks-chart-smooth: 0.35;
+  --ks-chart-area-opacity: 0.22;
+  --ks-chart-area-gradient: 1;
+  --ks-chart-end-dot: 1;
+  --ks-chart-symbol-size: 6;
+  --ks-chart-donut-inner: 62%;
+  --ks-chart-donut-outer: 78%;
+  --ks-chart-donut-radius: 6;
+  --ks-chart-donut-gap: 3;
+  --ks-chart-up: #ef4444;
+  --ks-chart-down: #2563eb;
 }
 @keyframes spin {
   to {

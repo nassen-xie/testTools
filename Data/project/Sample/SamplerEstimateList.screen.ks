@@ -53,20 +53,6 @@
       "baseType": "SampleEstimateDetailReportSDT",
       "dataType": "",
       "isArray": true
-    },
-    {
-      "logicalName": "testRadio用項目",
-      "physicalName": "testRadio",
-      "baseType": "String(2)",
-      "dataType": "VARCHAR(2)",
-      "isArray": false
-    },
-    {
-      "logicalName": "testRadio用項目",
-      "physicalName": "testRadio_copy",
-      "baseType": "String(2)",
-      "dataType": "VARCHAR(2)",
-      "isArray": false
     }
   ],
   "interface": [],
@@ -138,7 +124,8 @@
                   "options": "01=輸入, 02=輸出",
                   "captionVisible": true,
                   "captionPercentage": "25%",
-                  "visible": true
+                  "visible": true,
+                  "enumDisplay": "ValueName"
                 },
                 {
                   "kind": "Variable",
@@ -150,36 +137,6 @@
                   "maxLength": 0,
                   "minLength": 0,
                   "options": "",
-                  "captionVisible": true,
-                  "captionPercentage": "25%",
-                  "visible": true
-                },
-                {
-                  "kind": "Variable",
-                  "physicalName": "testRadio",
-                  "logicalName": "testRadio用項目",
-                  "variable": "testRadio",
-                  "partType": "Radio",
-                  "required": false,
-                  "maxLength": 2,
-                  "minLength": 0,
-                  "options": "01=輸入, 02=輸出",
-                  "captionVisible": true,
-                  "captionPercentage": "25%",
-                  "visible": true,
-                  "labelPosition": "Bottom",
-                  "column": 1
-                },
-                {
-                  "kind": "Variable",
-                  "physicalName": "testRadio_copy",
-                  "logicalName": "testRadio用項目",
-                  "variable": "testRadio_copy",
-                  "partType": "Radio",
-                  "required": false,
-                  "maxLength": 2,
-                  "minLength": 0,
-                  "options": "01=輸入, 02=輸出",
                   "captionVisible": true,
                   "captionPercentage": "25%",
                   "visible": true
@@ -360,7 +317,9 @@
           "options": "",
           "captionVisible": false,
           "visible": true,
+          "rows": 10,
           "sortable": true,
+          "totalRow": true,
           "children": [
             {
               "kind": "RowNumber",
@@ -385,6 +344,7 @@
               "options": "",
               "captionVisible": true,
               "visible": true,
+              "total": "Label",
               "children": [
                 {
                   "kind": "Button",
@@ -464,7 +424,8 @@
               "minLength": 0,
               "options": "",
               "captionVisible": true,
-              "visible": true
+              "visible": true,
+              "total": "Count"
             },
             {
               "kind": "Variable",
@@ -530,7 +491,8 @@
               "options": "",
               "format": "#,###,###,###",
               "captionVisible": true,
-              "visible": true
+              "visible": true,
+              "total": "Sum"
             }
           ]
         },

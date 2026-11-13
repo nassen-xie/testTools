@@ -1,0 +1,4 @@
+{
+  "name": "SDT",
+  "caption": "SDTフォルダ"
+}

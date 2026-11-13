@@ -43,8 +43,8 @@
               "options": "",
               "captionVisible": true,
               "visible": true,
-              "buttonStyle": "Primary",
-              "icon": "back"
+              "icon": "back",
+              "buttonStyle": "Primary"
             },
             {
               "kind": "Label",
@@ -118,8 +118,8 @@
                   "captionVisible": true,
                   "visible": true,
                   "skipValidation": true,
-                  "buttonStyle": "Primary",
-                  "icon": "ok"
+                  "icon": "ok",
+                  "buttonStyle": "Primary"
                 }
               ]
             }

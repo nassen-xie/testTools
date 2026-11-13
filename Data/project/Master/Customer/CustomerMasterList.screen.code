@@ -7,11 +7,11 @@ Sub Search
     End For
 End Sub
 
-Event btnSearch1.Click
+Event btnSearch.Click
     Search
 End Event
 
-Event btnClear1.Click
+Event btnClear.Click
     &CustomerCD.SetEmpty()
     &CustomerNM.SetEmpty()
     &Customers.Clear()
@@ -47,5 +47,5 @@ Event Form.Error(ex)
 End Event
 
 Event Form.Load
-    // EnumRradio.Options
+    EnumRradio.Options = MST00001DP.Get(KsCATEGORYCD100)
 End Event

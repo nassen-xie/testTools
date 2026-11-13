@@ -47,6 +47,13 @@
     {
       "logicalName": "登録日時",
       "physicalName": "CreateDate",
+      "baseType": "DateTime",
+      "dataType": "TIMESTAMP",
+      "isArray": false
+    },
+    {
+      "logicalName": "入庫日",
+      "physicalName": "ReceiptDate",
       "baseType": "Date",
       "dataType": "DATE",
       "isArray": false

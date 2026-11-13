@@ -231,7 +231,7 @@
                   "visible": true,
                   "skipValidation": true,
                   "icon": "back",
-                  "url": "/"
+                  "url": "/home"
                 }
               ]
             }

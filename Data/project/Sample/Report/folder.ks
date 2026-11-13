@@ -1,4 +1,4 @@
 {
   "name": "Report",
-  "caption": "フォルダ"
+  "caption": "Reportフォルダ"
 }

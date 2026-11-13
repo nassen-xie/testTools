@@ -414,10 +414,24 @@
       "notNull": false,
       "primaryKeyOrder": null,
       "default": "0",
-      "remarks": null
+      "remarks": null,
+      "role": "DeleteFlag"
     },
     {
       "no": 35,
+      "logicalName": "更新回数",
+      "physicalName": "TAS00001_UpdateCount",
+      "baseType": "UpdateCount",
+      "dataType": "Number(9)",
+      "dbType": "INT",
+      "notNull": false,
+      "primaryKeyOrder": null,
+      "default": "0",
+      "remarks": null,
+      "role": "Version"
+    },
+    {
+      "no": 36,
       "logicalName": "作成者",
       "physicalName": "TAS00001_CreateUserCD",
       "baseType": "UserCD",
@@ -426,10 +440,11 @@
       "notNull": false,
       "primaryKeyOrder": null,
       "default": null,
-      "remarks": null
+      "remarks": null,
+      "role": "CreateUser"
     },
     {
-      "no": 36,
+      "no": 37,
       "logicalName": "作成日時",
       "physicalName": "TAS00001_CreateDate",
       "baseType": "DateTime3",
@@ -438,10 +453,11 @@
       "notNull": false,
       "primaryKeyOrder": null,
       "default": "Sysdate",
-      "remarks": null
+      "remarks": null,
+      "role": "CreateDate"
     },
     {
-      "no": 37,
+      "no": 38,
       "logicalName": "更新者",
       "physicalName": "TAS00001_UpdateUserCD",
       "baseType": "UserCD",
@@ -450,10 +466,11 @@
       "notNull": false,
       "primaryKeyOrder": null,
       "default": null,
-      "remarks": null
+      "remarks": null,
+      "role": "UpdateUser"
     },
     {
-      "no": 38,
+      "no": 39,
       "logicalName": "更新日時",
       "physicalName": "TAS00001_UpdateDate",
       "baseType": "DateTime3",
@@ -462,7 +479,8 @@
       "notNull": false,
       "primaryKeyOrder": null,
       "default": "Sysdate",
-      "remarks": null
+      "remarks": null,
+      "role": "UpdateDate"
     }
   ],
   "references": [
@@ -491,7 +509,7 @@
   ],
   "ddlHistory": [
     {
-      "createdAt": "2026-10-18T15:49:28.2368557+09:00",
+      "createdAt": "2026-11-10T17:19:25.3257779+09:00",
       "kind": "create",
       "dbKind": "Oracle",
       "ddl": [
@@ -532,6 +550,7 @@
         "    TAS00001_FinalAgreementDate DATE,",
         "    TAS00001_FinalAuthorizer CHAR(10),",
         "    TAS00001_DelFlg CHAR(1) DEFAULT 0,",
+        "    TAS00001_UpdateCount INT DEFAULT 0 NOT NULL,",
         "    TAS00001_CreateUserCD CHAR(10),",
         "    TAS00001_CreateDate TIMESTAMP(3) DEFAULT Sysdate,",
         "    TAS00001_UpdateUserCD CHAR(10),",
@@ -608,6 +627,8 @@
         "COMMENT ON COLUMN TAS00001.TAS00001_FinalAuthorizer IS '最終承認者';",
         "",
         "COMMENT ON COLUMN TAS00001.TAS00001_DelFlg IS '削除フラグ';",
+        "",
+        "COMMENT ON COLUMN TAS00001.TAS00001_UpdateCount IS '更新回数';",
         "",
         "COMMENT ON COLUMN TAS00001.TAS00001_CreateUserCD IS '作成者';",
         "",
@@ -794,6 +815,12 @@
             "default": "0"
           },
           {
+            "physicalName": "TAS00001_UpdateCount",
+            "dataType": "INT",
+            "notNull": true,
+            "default": "0"
+          },
+          {
             "physicalName": "TAS00001_CreateUserCD",
             "dataType": "CHAR(10)",
             "notNull": false
@@ -816,7 +843,7 @@
             "default": "Sysdate"
           }
         ],
-        "executedAt": "2026-10-18T15:49:28.2368731+09:00"
+        "executedAt": "2026-11-10T17:19:25.3258208+09:00"
       }
     }
   ]

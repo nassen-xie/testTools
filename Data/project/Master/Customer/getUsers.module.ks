@@ -4,7 +4,7 @@
   "variables": [
     {
       "logicalName": "ユーザコード",
-      "physicalName": "UserCD",
+      "physicalName": "pioUserCd",
       "baseType": "MST00002.MST00002_UserCD",
       "dataType": "VARCHAR(10)",
       "scope": "interface",
@@ -13,7 +13,7 @@
     },
     {
       "logicalName": "ユーザ名",
-      "physicalName": "UserNm",
+      "physicalName": "poUserNm",
       "baseType": "MST00002.MST00002_UserNM",
       "dataType": "VARCHAR(50)",
       "scope": "interface",
@@ -33,7 +33,7 @@
   "interface": [
     {
       "logicalName": "ユーザコード",
-      "physicalName": "UserCD",
+      "physicalName": "pioUserCd",
       "baseType": "MST00002.MST00002_UserCD",
       "dataType": "VARCHAR(10)",
       "isArray": false,
@@ -41,7 +41,7 @@
     },
     {
       "logicalName": "ユーザ名",
-      "physicalName": "UserNm",
+      "physicalName": "poUserNm",
       "baseType": "MST00002.MST00002_UserNM",
       "dataType": "VARCHAR(50)",
       "isArray": false,

@@ -20,7 +20,7 @@ Sub getData
     For &i = 1 To 15
         &SampleUserInfo_tmp.Clear()
         &SampleUserInfo_tmp.UserCd = "10001" + &i
-        &SampleUserInfo_tmp.UserNm = "田中　"
+        &SampleUserInfo_tmp.UserNm = "田中　"+ &i
         &SampleUserInfo_tmp.Address = "東京都千代田区"
         &SampleUserInfo_tmp.Contact.Mail = "abcde@google.co.jp"
         &SampleUserInfo_tmp.Contact.Tel = "03-1234-5678"
@@ -41,8 +41,6 @@ Event SampleUserInfoUserNm.Change
     Log( "UserNm.Change")
 End Event
 
-Event btnEnter.Click
+Event btnBack.Click
     Close
 End Event
-
-// ===== テンプレートのコードここまで =====

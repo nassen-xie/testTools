@@ -1,5 +1,4 @@
-// テンプレートのコード
-// 画面と同じ名前の Event・Sub・Function は書けません（画面の Form.Load で処理する場合は Sub を作り、画面から呼びます）。
+// ===== テンプレートのコードここから=====
 Event Form.Load
     getData
     Log( "Form.Load")
@@ -7,7 +6,7 @@ End Event
 
 Sub getData
     // &SampleUserInfos = getUsers.get(&pioUserCd)
-
+    &SampleEstimates.Clear()
     // 変数定義：&i
     For &i = 1 To 15
         &SampleEstimate_tmp.Clear()
@@ -16,9 +15,8 @@ Sub getData
         &SampleEstimate_tmp.EstimateDate = Now
         &SampleEstimate_tmp.UserCD= "abcde@google.co.jp"
         &SampleEstimate_tmp.CustomerCD = "03-1234-5678"
-        &SampleEstimate_tmp.Amount = &i *  &i
+        &SampleEstimate_tmp.Amount = &i *  &i*100
         &SampleEstimates.Add(&SampleEstimate_tmp)
-
     Next
 
     Log( "getData")
@@ -57,4 +55,6 @@ Event btnExport.Click
     SampleEstimateReport.Download("SampleEstimateReport.pdf", &estimate, &lines)
 End Event
 
-// ===== テンプレートのコードここまで =====
+Event GlobalEvents.PopupMsg(&ErrorMsgs)
+    Msg(&ErrorMsgs)
+End Event

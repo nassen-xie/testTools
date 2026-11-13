@@ -1,0 +1,7 @@
+{
+  "values": {
+    "header.logo-image": "logo.png",
+    "message.position": "bottom-center",
+    "page.favicon": "logo.png"
+  }
+}

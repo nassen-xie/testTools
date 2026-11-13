@@ -41,10 +41,24 @@
       "notNull": false,
       "primaryKeyOrder": null,
       "default": "0",
-      "remarks": null
+      "remarks": null,
+      "role": "DeleteFlag"
     },
     {
       "no": 4,
+      "logicalName": "更新回数",
+      "physicalName": "MST00005_UpdateCount",
+      "baseType": "UpdateCount",
+      "dataType": "Number(9)",
+      "dbType": "INT",
+      "notNull": false,
+      "primaryKeyOrder": null,
+      "default": "0",
+      "remarks": null,
+      "role": "Version"
+    },
+    {
+      "no": 5,
       "logicalName": "作成者",
       "physicalName": "MST00005_CreateUserCD",
       "baseType": "UserCD",
@@ -57,7 +71,7 @@
       "role": "CreateUser"
     },
     {
-      "no": 5,
+      "no": 6,
       "logicalName": "作成日時",
       "physicalName": "MST00005_CreateDate",
       "baseType": "DateTime3",
@@ -70,7 +84,7 @@
       "role": "CreateDate"
     },
     {
-      "no": 6,
+      "no": 7,
       "logicalName": "更新者",
       "physicalName": "MST00005_UpdateUserCD",
       "baseType": "UserCD",
@@ -83,7 +97,7 @@
       "role": "UpdateUser"
     },
     {
-      "no": 7,
+      "no": 8,
       "logicalName": "更新日時",
       "physicalName": "MST00005_UpdateDate",
       "baseType": "DateTime3",
@@ -99,7 +113,7 @@
   "references": [],
   "ddlHistory": [
     {
-      "createdAt": "2026-10-18T15:49:27.2351994+09:00",
+      "createdAt": "2026-11-10T17:19:24.8594088+09:00",
       "kind": "create",
       "dbKind": "Oracle",
       "ddl": [
@@ -109,6 +123,7 @@
         "    MST00005_SectionCD CHAR(10) NOT NULL,",
         "    MST00005_SectionNM VARCHAR(200),",
         "    MST00005_DelFlg CHAR(1) DEFAULT 0,",
+        "    MST00005_UpdateCount INT DEFAULT 0 NOT NULL,",
         "    MST00005_CreateUserCD CHAR(10),",
         "    MST00005_CreateDate TIMESTAMP(3) DEFAULT Sysdate,",
         "    MST00005_UpdateUserCD CHAR(10),",
@@ -123,6 +138,8 @@
         "COMMENT ON COLUMN MST00005.MST00005_SectionNM IS '部署名';",
         "",
         "COMMENT ON COLUMN MST00005.MST00005_DelFlg IS '削除フラグ';",
+        "",
+        "COMMENT ON COLUMN MST00005.MST00005_UpdateCount IS '更新回数';",
         "",
         "COMMENT ON COLUMN MST00005.MST00005_CreateUserCD IS '作成者';",
         "",
@@ -153,6 +170,12 @@
             "default": "0"
           },
           {
+            "physicalName": "MST00005_UpdateCount",
+            "dataType": "INT",
+            "notNull": true,
+            "default": "0"
+          },
+          {
             "physicalName": "MST00005_CreateUserCD",
             "dataType": "CHAR(10)",
             "notNull": false
@@ -175,7 +198,7 @@
             "default": "Sysdate"
           }
         ],
-        "executedAt": "2026-10-18T15:49:27.2352154+09:00"
+        "executedAt": "2026-11-10T17:19:24.8594359+09:00"
       }
     }
   ]

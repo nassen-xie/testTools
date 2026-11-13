@@ -518,35 +518,6 @@
                 },
                 {
                   "kind": "Variable",
-                  "physicalName": "MST00004_DelFlg",
-                  "logicalName": "削除フラグ",
-                  "variable": "Customer.MST00004_DelFlg",
-                  "partType": "ComboBox",
-                  "required": false,
-                  "maxLength": 0,
-                  "minLength": 0,
-                  "options": "",
-                  "captionVisible": true,
-                  "captionPercentage": "25%",
-                  "visible": false
-                },
-                {
-                  "kind": "Variable",
-                  "physicalName": "MST00004_CreateUserCD",
-                  "logicalName": "作成者",
-                  "variable": "Customer.MST00004_CreateUserCD",
-                  "partType": "Text",
-                  "required": false,
-                  "maxLength": 10,
-                  "minLength": 0,
-                  "options": "",
-                  "captionVisible": false,
-                  "captionPercentage": "25%",
-                  "readOnly": true,
-                  "visible": false
-                },
-                {
-                  "kind": "Variable",
                   "physicalName": "MST00004_CreateDate",
                   "logicalName": "作成日時",
                   "variable": "Customer.MST00004_CreateDate",
@@ -557,38 +528,7 @@
                   "options": "",
                   "captionVisible": true,
                   "captionPercentage": "25%",
-                  "readOnly": true,
-                  "visible": false
-                },
-                {
-                  "kind": "Variable",
-                  "physicalName": "MST00004_UpdateUserCD",
-                  "logicalName": "更新者",
-                  "variable": "Customer.MST00004_UpdateUserCD",
-                  "partType": "Text",
-                  "required": false,
-                  "maxLength": 10,
-                  "minLength": 0,
-                  "options": "",
-                  "captionVisible": true,
-                  "captionPercentage": "25%",
-                  "readOnly": true,
-                  "visible": false
-                },
-                {
-                  "kind": "Variable",
-                  "physicalName": "MST00004_UpdateDate",
-                  "logicalName": "更新日時",
-                  "variable": "Customer.MST00004_UpdateDate",
-                  "partType": "DateTime",
-                  "required": false,
-                  "maxLength": 0,
-                  "minLength": 0,
-                  "options": "",
-                  "captionVisible": true,
-                  "captionPercentage": "25%",
-                  "readOnly": true,
-                  "visible": false
+                  "visible": true
                 }
               ]
             },

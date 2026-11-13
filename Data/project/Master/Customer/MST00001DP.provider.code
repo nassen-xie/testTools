@@ -1,0 +1,10 @@
+// データプロバイダー：検索（From 表 ～ 条件）と、結果を入れる構造体のブロック（out の変数の名前 ～ End 名前）
+// 例：
+From MST00001
+    Where MST00001.MST00001_CategoryCD = &CategoryCD
+    Order By MST00001.MST00001_CATEGORYKBN
+
+CategoryKBNSTDs
+    CATEGORYKBN = MST00001.MST00001_CATEGORYKBN
+    CATEGORYKBNNM = MST00001.MST00001_CATEGORYKBNNM
+End CategoryKBNSTDs
