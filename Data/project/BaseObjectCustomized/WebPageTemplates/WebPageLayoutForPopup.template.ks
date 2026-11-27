@@ -83,35 +83,6 @@
       "visible": true,
       "children": [
         {
-          "kind": "ButtonGroup",
-          "physicalName": "buttonGroupBack",
-          "logicalName": "ボタン",
-          "partType": "Text",
-          "required": false,
-          "maxLength": 0,
-          "minLength": 0,
-          "options": "",
-          "captionVisible": false,
-          "visible": true,
-          "children": [
-            {
-              "kind": "Button",
-              "physicalName": "btnBack",
-              "logicalName": "戻る",
-              "partType": "Text",
-              "required": false,
-              "maxLength": 0,
-              "minLength": 0,
-              "options": "",
-              "captionVisible": true,
-              "visible": true,
-              "skipValidation": true,
-              "icon": "back",
-              "buttonStyle": "Primary"
-            }
-          ]
-        },
-        {
           "kind": "Panel",
           "physicalName": "SearchPanel",
           "logicalName": "検索条件",
@@ -259,6 +230,39 @@
                   "visible": true
                 }
               ]
+            }
+          ]
+        },
+        {
+          "kind": "ButtonGroup",
+          "physicalName": "buttonGroup",
+          "logicalName": "ボタン",
+          "partType": "Text",
+          "required": false,
+          "maxLength": 0,
+          "minLength": 0,
+          "options": "",
+          "captionVisible": false,
+          "visible": true,
+          "foreColor": "#C91DC9",
+          "underline": true,
+          "strikeout": true,
+          "textAlign": "Center",
+          "verticalAlign": "Center",
+          "children": [
+            {
+              "kind": "Button",
+              "physicalName": "btnEnter",
+              "logicalName": "確定",
+              "partType": "Text",
+              "required": false,
+              "maxLength": 0,
+              "minLength": 0,
+              "options": "",
+              "captionVisible": true,
+              "visible": true,
+              "skipValidation": true,
+              "icon": "ok"
             }
           ]
         }

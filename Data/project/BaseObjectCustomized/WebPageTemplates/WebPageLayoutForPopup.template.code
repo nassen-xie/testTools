@@ -41,6 +41,8 @@ Event SampleUserInfoUserNm.Change
     Log( "UserNm.Change")
 End Event
 
-Event btnBack.Click
+Event btnEnter.Click
     Close
 End Event
+
+// ===== テンプレートのコードここまで =====

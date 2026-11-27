@@ -1,0 +1,75 @@
+Event Form.Load
+    loadHome
+End Event
+
+Sub loadHome
+    &HomeChart.Clear()
+    &HomeChartRow.Month = "4月"
+    &HomeChartRow.Sales = 8520000.0
+    &HomeChartRow.Budget = 7497600.0
+    &HomeChart.Add(&HomeChartRow)
+    &HomeChartRow.Month = "5月"
+    &HomeChartRow.Sales = 9100000.0
+    &HomeChartRow.Budget = 8008000.0
+    &HomeChart.Add(&HomeChartRow)
+    &HomeChartRow.Month = "6月"
+    &HomeChartRow.Sales = 9850000.0
+    &HomeChartRow.Budget = 8668000.0
+    &HomeChart.Add(&HomeChartRow)
+    &HomeChartRow.Month = "7月"
+    &HomeChartRow.Sales = 9200000.0
+    &HomeChartRow.Budget = 8096000.0
+    &HomeChart.Add(&HomeChartRow)
+    &HomeChartRow.Month = "8月"
+    &HomeChartRow.Sales = 10400000.0
+    &HomeChartRow.Budget = 9152000.0
+    &HomeChart.Add(&HomeChartRow)
+    &HomeChartRow.Month = "9月"
+    &HomeChartRow.Sales = 10900000.0
+    &HomeChartRow.Budget = 9592000.0
+    &HomeChart.Add(&HomeChartRow)
+    &HomeChartRow.Month = "10月"
+    &HomeChartRow.Sales = 11500000.0
+    &HomeChartRow.Budget = 10120000.0
+    &HomeChart.Add(&HomeChartRow)
+    &HomeChartRow.Month = "11月"
+    &HomeChartRow.Sales = 12480000.0
+    &HomeChartRow.Budget = 10982400.0
+    &HomeChart.Add(&HomeChartRow)
+    &RecentOrders.Clear()
+    &RecentOrdersRow.CustomerCD = "株式会社ミナト商事"
+    &RecentOrdersRow.EstimateCD = "ORD-2841"
+    &RecentOrdersRow.Amount = 248000.0
+    &RecentOrdersRow.EstimateDate = Now
+    &RecentOrders.Add(&RecentOrdersRow)
+    &RecentOrdersRow.CustomerCD = "青葉デザイン合同会社"
+    &RecentOrdersRow.EstimateCD = "ORD-2840"
+    &RecentOrdersRow.Amount = 96500.0
+    &RecentOrdersRow.EstimateDate = Now
+    &RecentOrders.Add(&RecentOrdersRow)
+    &RecentOrdersRow.CustomerCD = "株式会社ノースフィールド"
+    &RecentOrdersRow.EstimateCD = "ORD-2839"
+    &RecentOrdersRow.Amount = 512000.0
+    &RecentOrdersRow.EstimateDate = Now
+    &RecentOrders.Add(&RecentOrdersRow)
+    &RecentOrdersRow.CustomerCD = "山田物産株式会社"
+    &RecentOrdersRow.EstimateCD = "ORD-2838"
+    &RecentOrdersRow.Amount = 74800.0
+    &RecentOrdersRow.EstimateDate = Now
+    &RecentOrders.Add(&RecentOrdersRow)
+    &RecentOrdersRow.CustomerCD = "株式会社アオバ"
+    &RecentOrdersRow.EstimateCD = "ORD-2837"
+    &RecentOrdersRow.Amount = 183200.0
+    &RecentOrdersRow.EstimateDate = Now
+    &RecentOrders.Add(&RecentOrdersRow)
+    &RecentOrdersRow.CustomerCD = "合同会社ハルカ"
+    &RecentOrdersRow.EstimateCD = "ORD-2836"
+    &RecentOrdersRow.Amount = 61600.0
+    &RecentOrdersRow.EstimateDate = Now
+    &RecentOrders.Add(&RecentOrdersRow)
+    &RecentOrdersRow.CustomerCD = "株式会社ミナト物流"
+    &RecentOrdersRow.EstimateCD = "ORD-2835"
+    &RecentOrdersRow.Amount = 42900.0
+    &RecentOrdersRow.EstimateDate = Now
+    &RecentOrders.Add(&RecentOrdersRow)
+End Sub

@@ -1,15 +1,16 @@
 {
-  "name": "standard",
+  "name": "heroui",
   "version": "1.0",
   "files": {
-    "BaseObjectCustomized\\WebPageTemplates\\WebPageLayoutForDetail.template.code": "11939E4C2D3CAB5B78C96921CB38A04BE1F43DF588FF564FA2D53CFA9A41A1FD",
-    "BaseObjectCustomized\\WebPageTemplates\\WebPageLayoutForDetail.template.ks": "634D46ACE08DCE1747141687CCB4FEC327D5860CCAF396B8E876D42EEFA8902E",
-    "BaseObjectCustomized\\WebPageTemplates\\WebPageLayoutForList.template.code": "7210F36426158112903F14371511CBE461CCAD62147F258E105BF43214BD0CCB",
-    "BaseObjectCustomized\\WebPageTemplates\\WebPageLayoutForList.template.ks": "1A17D3335BBE95DBC8A554B97D97CF4F56606D3C5B1E637DB04C8AD3954EBAF3",
-    "BaseObjectCustomized\\WebPageTemplates\\WebPageLayoutForPopup.template.code": "23158F5F2F2BE1E491E4002879E243B9CBE41CE17FDE4049AB3F323CB1AC9548",
-    "BaseObjectCustomized\\WebPageTemplates\\WebPageLayoutForPopup.template.ks": "8433B51EC68892AF744F7F1E78EA31453C84DA366B1B694AC73FE242258B9F35",
-    "BaseObjectCustomized\\WebPageTemplates\\WebPageLayoutForUsually.template.code": "D15AE6B961946A7D185D3F286B3218C360758BE656C97C552F1845D419EAE2AE",
-    "BaseObjectCustomized\\WebPageTemplates\\WebPageLayoutForUsually.template.ks": "399D0BA2635CDFC215B255C2F69B51C3858BA5BF5EC096284CA1E6C1383EDED7",
+    "BaseObjectCustomized\\Stylesheet\\Theme.css": "0B89501350E3543E5B46CA439388434296755E310FFB18BB5FD7F3D371E795F7",
+    "BaseObjectCustomized\\WebPageTemplates\\WebPageLayoutForDetail.template.code": "AA2300B94ABC1FE9C641ABE6AEE0061F53B6A2DEC8123B6C96182D7EC255CBFF",
+    "BaseObjectCustomized\\WebPageTemplates\\WebPageLayoutForDetail.template.ks": "575034FB3634C4DCB64A82B5DEB59935227DBF31CF080D049BF241B2E37B6000",
+    "BaseObjectCustomized\\WebPageTemplates\\WebPageLayoutForList.template.code": "B522F9CD2E3882B50B1EB0BA8D9335B38C5A53D61521F548AFD8B3E6241CAFCC",
+    "BaseObjectCustomized\\WebPageTemplates\\WebPageLayoutForList.template.ks": "DA06F1A45EC1DE21376622834D2D6F3884BB1C59E47EFC11FD1D426DE606771F",
+    "BaseObjectCustomized\\WebPageTemplates\\WebPageLayoutForPopup.template.code": "9AE26DE4D829A7CB3BEE01AA6BBFD973519C8909FC051B4CD30F52EFB74D9274",
+    "BaseObjectCustomized\\WebPageTemplates\\WebPageLayoutForPopup.template.ks": "4DEA0ED59F0153D54BE3E8BD06E441F26D7AB59FDE8B6CEF6A1D37A96DB28D58",
+    "BaseObjectCustomized\\WebPageTemplates\\WebPageLayoutForUsually.template.code": "86E033660708A9C4A07EDBD2C2E8BB63DAB9814CFAAE2D734A28D9E32E3168FE",
+    "BaseObjectCustomized\\WebPageTemplates\\WebPageLayoutForUsually.template.ks": "FE9B53FBE540C75C0410AF926BA30A5649B841DBA7E0EEC3A240C66C9AF25737",
     "BaseObject\\BaseStylesheet\\BaseStylesheet.css": "E8BA59BA77581D009E556662F3F86CB3199A3688BA6F73AC7AB2B7BC3E01810B",
     "BaseObject\\WebPageBaseTemplates\\WebPageBaseLayout.tpl": "0D6958528F692427E4D640D1FDA438F6274DFDA11905AB0A621A0B4A6976E2CF"
   }

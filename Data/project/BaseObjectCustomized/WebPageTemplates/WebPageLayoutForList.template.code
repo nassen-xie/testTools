@@ -58,3 +58,5 @@ End Event
 Event GlobalEvents.PopupMsg(&ErrorMsgs)
     Msg(&ErrorMsgs)
 End Event
+
+// ===== テンプレートのコードここまで =====

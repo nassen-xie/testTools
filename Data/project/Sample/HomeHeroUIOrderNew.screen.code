@@ -1,0 +1,4 @@
+Event Form.Load
+    &Order.EstimateDate = Now
+    &Order.TransactionKbn = "01"
+End Event

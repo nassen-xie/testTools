@@ -276,8 +276,7 @@
                   "captionVisible": true,
                   "visible": true,
                   "skipValidation": true,
-                  "icon": "search",
-                  "buttonStyle": "Primary"
+                  "icon": "search"
                 },
                 {
                   "kind": "Button",
@@ -305,8 +304,7 @@
                   "captionVisible": true,
                   "visible": true,
                   "skipValidation": true,
-                  "icon": "add",
-                  "buttonStyle": "Primary"
+                  "icon": "add"
                 },
                 {
                   "kind": "Button",

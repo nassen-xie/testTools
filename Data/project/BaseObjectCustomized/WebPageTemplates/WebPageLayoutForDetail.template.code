@@ -146,3 +146,4 @@ Function RequireCheck() As Boolean
     Return &ErrorMsgs.Count >0
 
 End Function
+// ===== テンプレートのコードここまで =====

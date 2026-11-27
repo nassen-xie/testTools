@@ -1,0 +1,100 @@
+/* 03 HeroUI Pro ─ standard を元にした組み込みテーマ。
+   紫とラベンダー・ガラス風のカード・柔らかい影。 */
+@layer base {
+  :root, :host {
+    /* 形・密度 */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 18px;
+    --ks-card-radius: 18px;
+    --ks-card-padding: 24px;
+    --ks-popup-radius: 18px;
+    --ks-btn-radius: 12px;
+    --ks-input-radius: 12px;
+    --ks-grid-head-height: 40px;
+    --ks-grid-row-height: 42px;
+
+    /* 主色：バイオレット */
+    --color-blue-50: #f5f3ff;
+    --color-blue-100: #ede9fe;
+    --color-blue-200: #ddd6fe;
+    --color-blue-300: #c4b5fd;
+    --color-blue-400: #a78bfa;
+    --color-blue-500: #8b5cf6;
+    --color-blue-600: #7c3aed;
+    --color-blue-700: #6d28d9;
+    --color-blue-800: #5b21b6;
+    --color-blue-900: #4c1d95;
+    --color-blue-950: #2e1065;
+
+    /* 背景・文字 */
+    --color-slate-50: #faf8ff;
+    --color-slate-100: #f5f2ff;
+    --color-slate-200: #ece7ff;
+    --color-slate-700: #4c3f7a;
+    --color-slate-800: #2e1065;
+
+    /* ヘッダー・サイドメニュー */
+    --ks-header-bg: #ffffff;
+    --ks-header-border: #ece7ff;
+    --ks-header-fg: #5b5175;
+    --ks-header-title: #2e1065;
+    --ks-header-hover: #f5f3ff;
+    --ks-header-logo-bg: #7c3aed;
+    --ks-header-logo-fg: #ffffff;
+    --ks-sidebar-bg: #ffffff;
+    --ks-sidebar-fg: #4c3f7a;
+    --ks-sidebar-border: #ece7ff;
+    --ks-sidebar-hover: #f5f3ff;
+    --ks-sidebar-active-bg: #ede9fe;
+    --ks-sidebar-active-fg: #6d28d9;
+    --ks-sidebar-sub: #a39bbd;
+
+    /* カード・一覧 */
+    --ks-card-bg: #ffffff;
+    --ks-card-border: #ece7ff;
+    --ks-card-title: #4c3f7a;
+    --ks-grid-head-bg: #faf8ff;
+    --ks-grid-head-fg: #7a6f99;
+    --ks-grid-border: #f0ecff;
+    --ks-grid-row-hover: #f7f5ff;
+    --ks-grid-stripe: #faf8ff;
+
+    /* ボタン・入力欄 */
+    --ks-btn-bg: #7c3aed;
+    --ks-btn-bg-hover: #6d28d9;
+    --ks-btn-bg-active: #5b21b6;
+    --ks-btn-fg: #ffffff;
+    --ks-input-bg: #ffffff;
+    --ks-input-border: #ddd6fe;
+    --ks-input-border-hover: #c4b5fd;
+    --ks-input-border-focus: #7c3aed;
+    --ks-input-ring: #ede9fe;
+    --ks-input-placeholder: #a39bbd;
+    --ks-link-fg: #7c3aed;
+    --ks-link-fg-hover: #6d28d9;
+    --ks-tab-active: #7c3aed;
+    --ks-tab-fg: #7a6f99;
+    --ks-tab-fg-hover: #4c3f7a;
+    --ks-panel-head-bg: #7c3aed;
+    --ks-panel-head-fg: #ffffff;
+    --ks-popup-bg: #ffffff;
+    --ks-popup-border: #ece7ff;
+    --ks-popup-header-bg: #f5f3ff;
+    --ks-check-color: #7c3aed;
+    --ks-required-fg: #e11d48;
+
+    --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
+  }
+}
+
+/* ガラス風のカード：半透明の白＋紫の柔らかい影（背景の淡いグラデーションを透かす） */
+body {
+  background-image: linear-gradient(135deg, #f7f2ff 0%, #f2f7ff 55%, #fdf2ff 100%);
+  background-attachment: fixed;
+}
+
+.shadow-sm {
+  box-shadow: 0 1px 2px rgb(76 29 149 / 0.05), 0 18px 44px -30px rgb(76 29 149 / 0.55);
+}
