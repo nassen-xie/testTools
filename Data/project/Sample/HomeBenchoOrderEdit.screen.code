@@ -1,0 +1,8 @@
+Event Form.Load
+    &Order.EstimateCD = "ORD-2841"
+    &Order.CustomerCD = "株式会社ミナト商事"
+    &Order.EstimateDate = Now
+    &Order.UserCD = "佐藤 健"
+    &Order.TransactionKbn = "01"
+    &Order.Amount = 248000.0
+End Event

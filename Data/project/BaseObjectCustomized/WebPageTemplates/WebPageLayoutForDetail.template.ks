@@ -180,8 +180,7 @@
               "captionVisible": true,
               "visible": true,
               "skipValidation": true,
-              "icon": "back",
-              "buttonStyle": "Primary"
+              "icon": "back"
             },
             {
               "kind": "Variable",

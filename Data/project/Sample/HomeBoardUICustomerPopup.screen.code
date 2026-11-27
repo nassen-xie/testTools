@@ -1,0 +1,42 @@
+Event Form.Load
+    loadCustomers
+End Event
+
+Sub loadCustomers
+    &Customers.Clear()
+    &CustomersRow.UserCd = "CUST-0182"
+    &CustomersRow.UserNm = "株式会社ミナト商事"
+    &CustomersRow.Address = "東京都港区芝浦 1-2-1"
+    &CustomersRow.Contact.Mail = "info0@example.co.jp"
+    &Customers.Add(&CustomersRow)
+    &CustomersRow.UserCd = "CUST-0183"
+    &CustomersRow.UserNm = "青葉デザイン合同会社"
+    &CustomersRow.Address = "東京都港区芝浦 1-2-2"
+    &CustomersRow.Contact.Mail = "info1@example.co.jp"
+    &Customers.Add(&CustomersRow)
+    &CustomersRow.UserCd = "CUST-0184"
+    &CustomersRow.UserNm = "株式会社ノースフィールド"
+    &CustomersRow.Address = "東京都港区芝浦 1-2-3"
+    &CustomersRow.Contact.Mail = "info2@example.co.jp"
+    &Customers.Add(&CustomersRow)
+    &CustomersRow.UserCd = "CUST-0185"
+    &CustomersRow.UserNm = "山田物産株式会社"
+    &CustomersRow.Address = "東京都港区芝浦 1-2-4"
+    &CustomersRow.Contact.Mail = "info3@example.co.jp"
+    &Customers.Add(&CustomersRow)
+    &CustomersRow.UserCd = "CUST-0186"
+    &CustomersRow.UserNm = "株式会社アオバ"
+    &CustomersRow.Address = "東京都港区芝浦 1-2-5"
+    &CustomersRow.Contact.Mail = "info4@example.co.jp"
+    &Customers.Add(&CustomersRow)
+    &CustomersRow.UserCd = "CUST-0187"
+    &CustomersRow.UserNm = "合同会社ハルカ"
+    &CustomersRow.Address = "東京都港区芝浦 1-2-6"
+    &CustomersRow.Contact.Mail = "info5@example.co.jp"
+    &Customers.Add(&CustomersRow)
+    &CustomersRow.UserCd = "CUST-0188"
+    &CustomersRow.UserNm = "株式会社ミナト物流"
+    &CustomersRow.Address = "東京都港区芝浦 1-2-7"
+    &CustomersRow.Contact.Mail = "info6@example.co.jp"
+    &Customers.Add(&CustomersRow)
+End Sub
