@@ -242,7 +242,8 @@
                   "captionVisible": true,
                   "captionPercentage": "25%",
                   "visible": true,
-                  "allowEmpty": true
+                  "allowEmpty": true,
+                  "enumDisplay": "ValueName"
                 },
                 {
                   "kind": "Variable",

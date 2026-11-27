@@ -139,7 +139,9 @@
                   "options": "",
                   "captionVisible": true,
                   "captionPercentage": "25%",
-                  "visible": true
+                  "visible": true,
+                  "minDate": "2026-11-10",
+                  "maxDate": "2026-11-20"
                 },
                 {
                   "kind": "Variable",
@@ -507,7 +509,8 @@
           "options": "",
           "captionVisible": false,
           "visible": true,
-          "collapsed": true
+          "collapsed": true,
+          "notificationPosition": "BottomCenter"
         }
       ]
     }

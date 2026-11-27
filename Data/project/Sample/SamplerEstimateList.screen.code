@@ -7,8 +7,9 @@ End Event
 // ===== テンプレートのコードここから=====
 
 Event Form.Load
-    getData
+// getData
     Log( "Form.Load")
+
 End Event
 
 Sub getData
@@ -30,11 +31,12 @@ End Sub
 
 Event btnClear.Click
     &SampleEstimate.Clear()
+    &SampleEstimates.Clear()
 End Event
 
 Event btnSearch.Click
     getData
-    Log( " btnSearch.Click")
+    Log( "btnSearch.Click")
 End Event
 
 Event &SampleEstimates.btnDetail.Click
