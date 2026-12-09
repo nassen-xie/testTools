@@ -1,1 +1,16 @@
-// 受注詳細（01 BoardUI）
+// 受注詳細（03 HeroUI Pro）
+Event btnEdit.Click
+    HomeHeroUIOrderEdit.Call()
+End Event
+
+Event btnInvoice.Click
+    Msg("請求書を出力しました")
+End Event
+
+Event btnMail.Click
+    Msg("メール送信の画面を開きました")
+End Event
+
+Event btnMore.Click
+    Msg("その他の操作を表示します")
+End Event

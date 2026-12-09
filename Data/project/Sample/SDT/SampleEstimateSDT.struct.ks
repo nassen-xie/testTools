@@ -45,6 +45,20 @@
       "isArray": false
     },
     {
+      "logicalName": "商品名",
+      "physicalName": "ProductNm",
+      "baseType": "String(100)",
+      "dataType": "VARCHAR(100)",
+      "isArray": false
+    },
+    {
+      "logicalName": "ステータス",
+      "physicalName": "Status",
+      "baseType": "String(10)",
+      "dataType": "VARCHAR(10)",
+      "isArray": false
+    },
+    {
       "logicalName": "金額",
       "physicalName": "Amount",
       "baseType": "Number(15,3)",

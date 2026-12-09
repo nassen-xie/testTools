@@ -33,6 +33,7 @@
       "captionVisible": false,
       "visible": true,
       "columns": 1,
+      "className": "hu-page hu-dash",
       "children": [
         {
           "kind": "Table",
@@ -46,6 +47,8 @@
           "captionVisible": false,
           "visible": true,
           "columns": 2,
+          "className": "hu-pagehead",
+          "columnWidths": "1fr,auto",
           "children": [
             {
               "kind": "Table",
@@ -59,6 +62,7 @@
               "captionVisible": false,
               "visible": true,
               "columns": 1,
+              "className": "hu-head-text",
               "children": [
                 {
                   "kind": "Label",
@@ -72,8 +76,7 @@
                   "captionVisible": false,
                   "visible": true,
                   "captionPercentage": "0%",
-                  "className": "hu-title",
-                  "labelStyle": "Bold"
+                  "className": "hu-lbl hu-title"
                 },
                 {
                   "kind": "Label",
@@ -87,7 +90,7 @@
                   "captionVisible": false,
                   "visible": true,
                   "captionPercentage": "0%",
-                  "className": "hu-sub"
+                  "className": "hu-lbl hu-sub"
                 }
               ]
             },
@@ -103,7 +106,8 @@
               "captionVisible": false,
               "visible": true,
               "textAlign": "Right",
-              "rowGap": "7px",
+              "rowGap": "8px",
+              "className": "hu-head-actions",
               "children": [
                 {
                   "kind": "Button",
@@ -116,9 +120,9 @@
                   "options": "",
                   "captionVisible": true,
                   "visible": true,
-                  "icon": "calendar",
                   "skipValidation": true,
-                  "className": "bui-btn-ghost"
+                  "icon": "calendar",
+                  "className": "hu-btn"
                 },
                 {
                   "kind": "Button",
@@ -131,9 +135,9 @@
                   "options": "",
                   "captionVisible": true,
                   "visible": true,
-                  "icon": "download",
                   "skipValidation": true,
-                  "className": "bui-btn-ghost"
+                  "icon": "download",
+                  "className": "hu-btn"
                 },
                 {
                   "kind": "Button",
@@ -146,9 +150,9 @@
                   "options": "",
                   "captionVisible": true,
                   "visible": true,
-                  "icon": "add",
                   "skipValidation": true,
-                  "className": "bui-btn-primary"
+                  "icon": "add",
+                  "className": "hu-btn hu-btn-primary"
                 }
               ]
             }
@@ -166,6 +170,8 @@
           "captionVisible": false,
           "visible": true,
           "columns": 2,
+          "className": "hu-hero-row",
+          "columnWidths": "1fr,368px",
           "children": [
             {
               "kind": "Panel",
@@ -183,8 +189,8 @@
               "children": [
                 {
                   "kind": "Label",
-                  "physicalName": "SalesValue",
-                  "logicalName": "¥284,920",
+                  "physicalName": "SalesPeriod",
+                  "logicalName": "月次",
                   "partType": "Text",
                   "required": false,
                   "maxLength": 0,
@@ -193,12 +199,12 @@
                   "captionVisible": false,
                   "visible": true,
                   "captionPercentage": "0%",
-                  "className": "hu-sales-value"
+                  "className": "hu-lbl hu-period"
                 },
                 {
-                  "kind": "Label",
-                  "physicalName": "SalesDelta",
-                  "logicalName": "↗ 18.2% 前期比",
+                  "kind": "Table",
+                  "physicalName": "SalesValueRow",
+                  "logicalName": "",
                   "partType": "Text",
                   "required": false,
                   "maxLength": 0,
@@ -206,8 +212,54 @@
                   "options": "",
                   "captionVisible": false,
                   "visible": true,
-                  "captionPercentage": "0%",
-                  "className": "hu-sales-delta"
+                  "columns": 3,
+                  "className": "hu-sales-value-row",
+                  "columnWidths": "auto,auto,auto",
+                  "rowGap": "0px",
+                  "children": [
+                    {
+                      "kind": "Label",
+                      "physicalName": "SalesValue",
+                      "logicalName": "¥284,920",
+                      "partType": "Text",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": false,
+                      "visible": true,
+                      "captionPercentage": "0%",
+                      "className": "hu-lbl hu-sales-value"
+                    },
+                    {
+                      "kind": "Label",
+                      "physicalName": "SalesDelta",
+                      "logicalName": "↗ 18.2%",
+                      "partType": "Text",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": false,
+                      "visible": true,
+                      "captionPercentage": "0%",
+                      "className": "hu-lbl hu-delta"
+                    },
+                    {
+                      "kind": "Label",
+                      "physicalName": "SalesCaption",
+                      "logicalName": "前期比",
+                      "partType": "Text",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": false,
+                      "visible": true,
+                      "captionPercentage": "0%",
+                      "className": "hu-lbl hu-caption"
+                    }
+                  ]
                 },
                 {
                   "kind": "Chart",
@@ -224,7 +276,7 @@
                   "chartVariable": "HomeChart",
                   "chartCategory": "Month",
                   "chartSeries": "Sales",
-                  "height": "230px",
+                  "height": "188px",
                   "hideLegend": true,
                   "className": "hu-chart"
                 }
@@ -246,6 +298,20 @@
               "children": [
                 {
                   "kind": "Label",
+                  "physicalName": "AITag",
+                  "logicalName": "AI インサイト",
+                  "partType": "Text",
+                  "required": false,
+                  "maxLength": 0,
+                  "minLength": 0,
+                  "options": "",
+                  "captionVisible": false,
+                  "visible": true,
+                  "captionPercentage": "0%",
+                  "className": "hu-lbl hu-ai-tag"
+                },
+                {
+                  "kind": "Label",
                   "physicalName": "AIHeadline",
                   "logicalName": "エンタープライズ更新が予測を 24% 上回る。",
                   "partType": "Text",
@@ -256,7 +322,7 @@
                   "captionVisible": false,
                   "visible": true,
                   "captionPercentage": "0%",
-                  "className": "hu-ai-headline"
+                  "className": "hu-lbl hu-ai-headline"
                 },
                 {
                   "kind": "Label",
@@ -270,7 +336,7 @@
                   "captionVisible": false,
                   "visible": true,
                   "captionPercentage": "0%",
-                  "className": "hu-ai-body"
+                  "className": "hu-lbl hu-ai-body"
                 },
                 {
                   "kind": "ButtonGroup",
@@ -284,7 +350,8 @@
                   "captionVisible": false,
                   "visible": true,
                   "textAlign": "Left",
-                  "rowGap": "6px",
+                  "rowGap": "8px",
+                  "className": "hu-ai-actions",
                   "children": [
                     {
                       "kind": "Button",
@@ -297,9 +364,8 @@
                       "options": "",
                       "captionVisible": true,
                       "visible": true,
-                      "icon": "ok",
                       "skipValidation": true,
-                      "className": "bui-btn-primary"
+                      "className": "hu-ai-btn hu-ai-btn-solid"
                     },
                     {
                       "kind": "Button",
@@ -312,9 +378,8 @@
                       "options": "",
                       "captionVisible": true,
                       "visible": true,
-                      "icon": "",
                       "skipValidation": true,
-                      "className": "bui-btn-ghost"
+                      "className": "hu-ai-btn"
                     }
                   ]
                 },
@@ -330,11 +395,13 @@
                   "captionVisible": false,
                   "visible": true,
                   "columns": 2,
+                  "className": "hu-ai-stats",
+                  "columnWidths": "1fr,1fr",
                   "children": [
                     {
-                      "kind": "Label",
-                      "physicalName": "AIStat1N",
-                      "logicalName": "6",
+                      "kind": "Panel",
+                      "physicalName": "AIStat1",
+                      "logicalName": "",
                       "partType": "Text",
                       "required": false,
                       "maxLength": 0,
@@ -342,13 +409,43 @@
                       "options": "",
                       "captionVisible": false,
                       "visible": true,
-                      "captionPercentage": "0%",
-                      "className": "hu-kpi-value"
+                      "panelHeader": "Standard",
+                      "className": "hu-ai-stat",
+                      "children": [
+                        {
+                          "kind": "Label",
+                          "physicalName": "AIStat1N",
+                          "logicalName": "6",
+                          "partType": "Text",
+                          "required": false,
+                          "maxLength": 0,
+                          "minLength": 0,
+                          "options": "",
+                          "captionVisible": false,
+                          "visible": true,
+                          "captionPercentage": "0%",
+                          "className": "hu-lbl hu-ai-stat-n"
+                        },
+                        {
+                          "kind": "Label",
+                          "physicalName": "AIStat1L",
+                          "logicalName": "社が準備完了",
+                          "partType": "Text",
+                          "required": false,
+                          "maxLength": 0,
+                          "minLength": 0,
+                          "options": "",
+                          "captionVisible": false,
+                          "visible": true,
+                          "captionPercentage": "0%",
+                          "className": "hu-lbl hu-ai-stat-l"
+                        }
+                      ]
                     },
                     {
-                      "kind": "Label",
-                      "physicalName": "AIStat1L",
-                      "logicalName": "社が準備完了",
+                      "kind": "Panel",
+                      "physicalName": "AIStat2",
+                      "logicalName": "",
                       "partType": "Text",
                       "required": false,
                       "maxLength": 0,
@@ -356,38 +453,54 @@
                       "options": "",
                       "captionVisible": false,
                       "visible": true,
-                      "captionPercentage": "0%",
-                      "className": "hu-kpi-label"
-                    },
-                    {
-                      "kind": "Label",
-                      "physicalName": "AIStat2N",
-                      "logicalName": "¥42万",
-                      "partType": "Text",
-                      "required": false,
-                      "maxLength": 0,
-                      "minLength": 0,
-                      "options": "",
-                      "captionVisible": false,
-                      "visible": true,
-                      "captionPercentage": "0%",
-                      "className": "hu-kpi-value"
-                    },
-                    {
-                      "kind": "Label",
-                      "physicalName": "AIStat2L",
-                      "logicalName": "拡張ポテンシャル",
-                      "partType": "Text",
-                      "required": false,
-                      "maxLength": 0,
-                      "minLength": 0,
-                      "options": "",
-                      "captionVisible": false,
-                      "visible": true,
-                      "captionPercentage": "0%",
-                      "className": "hu-kpi-label"
+                      "panelHeader": "Standard",
+                      "className": "hu-ai-stat",
+                      "children": [
+                        {
+                          "kind": "Label",
+                          "physicalName": "AIStat2N",
+                          "logicalName": "¥42万",
+                          "partType": "Text",
+                          "required": false,
+                          "maxLength": 0,
+                          "minLength": 0,
+                          "options": "",
+                          "captionVisible": false,
+                          "visible": true,
+                          "captionPercentage": "0%",
+                          "className": "hu-lbl hu-ai-stat-n"
+                        },
+                        {
+                          "kind": "Label",
+                          "physicalName": "AIStat2L",
+                          "logicalName": "拡張ポテンシャル",
+                          "partType": "Text",
+                          "required": false,
+                          "maxLength": 0,
+                          "minLength": 0,
+                          "options": "",
+                          "captionVisible": false,
+                          "visible": true,
+                          "captionPercentage": "0%",
+                          "className": "hu-lbl hu-ai-stat-l"
+                        }
+                      ]
                     }
                   ]
+                },
+                {
+                  "kind": "Label",
+                  "physicalName": "AIFoot",
+                  "logicalName": "Keystone AI 提供　・　何でも質問 →",
+                  "partType": "Text",
+                  "required": false,
+                  "maxLength": 0,
+                  "minLength": 0,
+                  "options": "",
+                  "captionVisible": false,
+                  "visible": true,
+                  "captionPercentage": "0%",
+                  "className": "hu-lbl hu-ai-foot"
                 }
               ]
             }
@@ -405,6 +518,8 @@
           "captionVisible": false,
           "visible": true,
           "columns": 4,
+          "className": "hu-kpi-row",
+          "columnWidths": "1fr,1fr,1fr,1fr",
           "children": [
             {
               "kind": "Panel",
@@ -418,7 +533,7 @@
               "captionVisible": false,
               "visible": true,
               "panelHeader": "Standard",
-              "className": "hu-kpi",
+              "className": "hu-card hu-kpi",
               "children": [
                 {
                   "kind": "Label",
@@ -432,12 +547,12 @@
                   "captionVisible": false,
                   "visible": true,
                   "captionPercentage": "0%",
-                  "className": ""
+                  "className": "hu-lbl hu-kpi-label"
                 },
                 {
-                  "kind": "Label",
-                  "physicalName": "Kpi1Value",
-                  "logicalName": "8,942",
+                  "kind": "Table",
+                  "physicalName": "Kpi1ValueRow",
+                  "logicalName": "",
                   "partType": "Text",
                   "required": false,
                   "maxLength": 0,
@@ -445,13 +560,45 @@
                   "options": "",
                   "captionVisible": false,
                   "visible": true,
-                  "captionPercentage": "0%",
-                  "className": ""
+                  "columns": 2,
+                  "className": "hu-kpi-value-row",
+                  "columnWidths": "auto,auto",
+                  "rowGap": "0px",
+                  "children": [
+                    {
+                      "kind": "Label",
+                      "physicalName": "Kpi1Value",
+                      "logicalName": "8,942",
+                      "partType": "Text",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": false,
+                      "visible": true,
+                      "captionPercentage": "0%",
+                      "className": "hu-lbl hu-kpi-value"
+                    },
+                    {
+                      "kind": "Label",
+                      "physicalName": "Kpi1Delta",
+                      "logicalName": "+12.4%",
+                      "partType": "Text",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": false,
+                      "visible": true,
+                      "captionPercentage": "0%",
+                      "className": "hu-lbl hu-kpi-delta"
+                    }
+                  ]
                 },
                 {
                   "kind": "Label",
                   "physicalName": "Kpi1Sub",
-                  "logicalName": "日次アクティブ・過去30日",
+                  "logicalName": "日次アクティブ · 過去30日",
                   "partType": "Text",
                   "required": false,
                   "maxLength": 0,
@@ -460,7 +607,7 @@
                   "captionVisible": false,
                   "visible": true,
                   "captionPercentage": "0%",
-                  "className": ""
+                  "className": "hu-lbl hu-kpi-sub"
                 },
                 {
                   "kind": "Chart",
@@ -495,7 +642,7 @@
               "captionVisible": false,
               "visible": true,
               "panelHeader": "Standard",
-              "className": "hu-kpi",
+              "className": "hu-card hu-kpi",
               "children": [
                 {
                   "kind": "Label",
@@ -509,12 +656,12 @@
                   "captionVisible": false,
                   "visible": true,
                   "captionPercentage": "0%",
-                  "className": ""
+                  "className": "hu-lbl hu-kpi-label"
                 },
                 {
-                  "kind": "Label",
-                  "physicalName": "Kpi2Value",
-                  "logicalName": "3.82%",
+                  "kind": "Table",
+                  "physicalName": "Kpi2ValueRow",
+                  "logicalName": "",
                   "partType": "Text",
                   "required": false,
                   "maxLength": 0,
@@ -522,8 +669,40 @@
                   "options": "",
                   "captionVisible": false,
                   "visible": true,
-                  "captionPercentage": "0%",
-                  "className": ""
+                  "columns": 2,
+                  "className": "hu-kpi-value-row",
+                  "columnWidths": "auto,auto",
+                  "rowGap": "0px",
+                  "children": [
+                    {
+                      "kind": "Label",
+                      "physicalName": "Kpi2Value",
+                      "logicalName": "3.82",
+                      "partType": "Text",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": false,
+                      "visible": true,
+                      "captionPercentage": "0%",
+                      "className": "hu-lbl hu-kpi-value"
+                    },
+                    {
+                      "kind": "Label",
+                      "physicalName": "Kpi2Delta",
+                      "logicalName": "+0.42pt",
+                      "partType": "Text",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": false,
+                      "visible": true,
+                      "captionPercentage": "0%",
+                      "className": "hu-lbl hu-kpi-delta"
+                    }
+                  ]
                 },
                 {
                   "kind": "Label",
@@ -537,7 +716,7 @@
                   "captionVisible": false,
                   "visible": true,
                   "captionPercentage": "0%",
-                  "className": ""
+                  "className": "hu-lbl hu-kpi-sub"
                 },
                 {
                   "kind": "Chart",
@@ -572,7 +751,7 @@
               "captionVisible": false,
               "visible": true,
               "panelHeader": "Standard",
-              "className": "hu-kpi",
+              "className": "hu-card hu-kpi",
               "children": [
                 {
                   "kind": "Label",
@@ -586,12 +765,12 @@
                   "captionVisible": false,
                   "visible": true,
                   "captionPercentage": "0%",
-                  "className": ""
+                  "className": "hu-lbl hu-kpi-label"
                 },
                 {
-                  "kind": "Label",
-                  "physicalName": "Kpi3Value",
-                  "logicalName": "¥124万",
+                  "kind": "Table",
+                  "physicalName": "Kpi3ValueRow",
+                  "logicalName": "",
                   "partType": "Text",
                   "required": false,
                   "maxLength": 0,
@@ -599,13 +778,31 @@
                   "options": "",
                   "captionVisible": false,
                   "visible": true,
-                  "captionPercentage": "0%",
-                  "className": ""
+                  "columns": 2,
+                  "className": "hu-kpi-value-row",
+                  "columnWidths": "auto,auto",
+                  "rowGap": "0px",
+                  "children": [
+                    {
+                      "kind": "Label",
+                      "physicalName": "Kpi3Value",
+                      "logicalName": "¥124万",
+                      "partType": "Text",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": false,
+                      "visible": true,
+                      "captionPercentage": "0%",
+                      "className": "hu-lbl hu-kpi-value"
+                    }
+                  ]
                 },
                 {
                   "kind": "Label",
                   "physicalName": "Kpi3Sub",
-                  "logicalName": "加重・38件の進行中案件",
+                  "logicalName": "加重 · 38件の進行中案件",
                   "partType": "Text",
                   "required": false,
                   "maxLength": 0,
@@ -614,7 +811,7 @@
                   "captionVisible": false,
                   "visible": true,
                   "captionPercentage": "0%",
-                  "className": ""
+                  "className": "hu-lbl hu-kpi-sub"
                 },
                 {
                   "kind": "Chart",
@@ -649,7 +846,7 @@
               "captionVisible": false,
               "visible": true,
               "panelHeader": "Standard",
-              "className": "hu-kpi",
+              "className": "hu-card hu-kpi",
               "children": [
                 {
                   "kind": "Label",
@@ -663,12 +860,12 @@
                   "captionVisible": false,
                   "visible": true,
                   "captionPercentage": "0%",
-                  "className": ""
+                  "className": "hu-lbl hu-kpi-label"
                 },
                 {
-                  "kind": "Label",
-                  "physicalName": "Kpi4Value",
-                  "logicalName": "12",
+                  "kind": "Table",
+                  "physicalName": "Kpi4ValueRow",
+                  "logicalName": "",
                   "partType": "Text",
                   "required": false,
                   "maxLength": 0,
@@ -676,13 +873,45 @@
                   "options": "",
                   "captionVisible": false,
                   "visible": true,
-                  "captionPercentage": "0%",
-                  "className": ""
+                  "columns": 2,
+                  "className": "hu-kpi-value-row",
+                  "columnWidths": "auto,auto",
+                  "rowGap": "0px",
+                  "children": [
+                    {
+                      "kind": "Label",
+                      "physicalName": "Kpi4Value",
+                      "logicalName": "12",
+                      "partType": "Text",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": false,
+                      "visible": true,
+                      "captionPercentage": "0%",
+                      "className": "hu-lbl hu-kpi-value"
+                    },
+                    {
+                      "kind": "Label",
+                      "physicalName": "Kpi4Delta",
+                      "logicalName": "オンライン",
+                      "partType": "Text",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": false,
+                      "visible": true,
+                      "captionPercentage": "0%",
+                      "className": "hu-lbl hu-kpi-delta"
+                    }
+                  ]
                 },
                 {
                   "kind": "Label",
                   "physicalName": "Kpi4Sub",
-                  "logicalName": "4チーム合計・オンライン",
+                  "logicalName": "4チーム合計",
                   "partType": "Text",
                   "required": false,
                   "maxLength": 0,
@@ -691,7 +920,7 @@
                   "captionVisible": false,
                   "visible": true,
                   "captionPercentage": "0%",
-                  "className": ""
+                  "className": "hu-lbl hu-kpi-sub"
                 },
                 {
                   "kind": "Chart",
@@ -728,6 +957,8 @@
           "captionVisible": false,
           "visible": true,
           "columns": 2,
+          "className": "hu-bottom-row",
+          "columnWidths": "1fr,340px",
           "children": [
             {
               "kind": "Panel",
@@ -755,11 +986,12 @@
                   "captionVisible": false,
                   "visible": true,
                   "columns": 1,
+                  "className": "hu-activity-list",
                   "children": [
                     {
                       "kind": "Label",
                       "physicalName": "A1",
-                      "logicalName": "ノヴァラボ エンタープライズにアップグレード　2分前",
+                      "logicalName": "ノヴァラボ がエンタープライズにアップグレード",
                       "partType": "Text",
                       "required": false,
                       "maxLength": 0,
@@ -768,12 +1000,13 @@
                       "captionVisible": false,
                       "visible": true,
                       "captionPercentage": "0%",
-                      "className": ""
+                      "className": "hu-lbl hu-act hu-act-ok",
+                      "rightText": "2分前"
                     },
                     {
                       "kind": "Label",
                       "physicalName": "A2",
-                      "logicalName": "請求書 #INV-2841 支払済・¥12,400　18分前",
+                      "logicalName": "請求書 #INV-2841 支払済 · ¥12,400",
                       "partType": "Text",
                       "required": false,
                       "maxLength": 0,
@@ -782,12 +1015,13 @@
                       "captionVisible": false,
                       "visible": true,
                       "captionPercentage": "0%",
-                      "className": ""
+                      "className": "hu-lbl hu-act hu-act-info",
+                      "rightText": "18分前"
                     },
                     {
                       "kind": "Label",
                       "physicalName": "A3",
-                      "logicalName": "田中 デザインチームに3シート追加　1時間前",
+                      "logicalName": "田中 がデザインチームに3シート追加",
                       "partType": "Text",
                       "required": false,
                       "maxLength": 0,
@@ -796,12 +1030,13 @@
                       "captionVisible": false,
                       "visible": true,
                       "captionPercentage": "0%",
-                      "className": ""
+                      "className": "hu-lbl hu-act hu-act-team",
+                      "rightText": "1時間前"
                     },
                     {
                       "kind": "Label",
                       "physicalName": "A4",
-                      "logicalName": "本番APIキーをローテーション　3時間前",
+                      "logicalName": "本番APIキーをローテーション",
                       "partType": "Text",
                       "required": false,
                       "maxLength": 0,
@@ -810,7 +1045,8 @@
                       "captionVisible": false,
                       "visible": true,
                       "captionPercentage": "0%",
-                      "className": ""
+                      "className": "hu-lbl hu-act hu-act-key",
+                      "rightText": "3時間前"
                     }
                   ]
                 }
@@ -841,63 +1077,69 @@
                   "options": "",
                   "captionVisible": false,
                   "visible": true,
-                  "columns": 1,
+                  "columns": 2,
+                  "className": "hu-quick-list",
+                  "columnWidths": "1fr,1fr",
                   "children": [
                     {
-                      "kind": "Label",
+                      "kind": "Button",
                       "physicalName": "Q1",
-                      "logicalName": "＋ 新規受注",
+                      "logicalName": "新規受注",
                       "partType": "Text",
                       "required": false,
                       "maxLength": 0,
                       "minLength": 0,
                       "options": "",
-                      "captionVisible": false,
+                      "captionVisible": true,
                       "visible": true,
-                      "captionPercentage": "0%",
-                      "className": ""
+                      "skipValidation": true,
+                      "icon": "add",
+                      "className": "hu-qbtn"
                     },
                     {
-                      "kind": "Label",
+                      "kind": "Button",
                       "physicalName": "Q2",
-                      "logicalName": "✉ 招待",
+                      "logicalName": "招待",
                       "partType": "Text",
                       "required": false,
                       "maxLength": 0,
                       "minLength": 0,
                       "options": "",
-                      "captionVisible": false,
+                      "captionVisible": true,
                       "visible": true,
-                      "captionPercentage": "0%",
-                      "className": ""
+                      "skipValidation": true,
+                      "icon": "mail",
+                      "className": "hu-qbtn"
                     },
                     {
-                      "kind": "Label",
+                      "kind": "Button",
                       "physicalName": "Q3",
-                      "logicalName": "▤ レポート",
+                      "logicalName": "レポート",
                       "partType": "Text",
                       "required": false,
                       "maxLength": 0,
                       "minLength": 0,
                       "options": "",
-                      "captionVisible": false,
+                      "captionVisible": true,
                       "visible": true,
-                      "captionPercentage": "0%",
-                      "className": ""
+                      "skipValidation": true,
+                      "icon": "file",
+                      "className": "hu-qbtn"
                     },
                     {
-                      "kind": "Label",
+                      "kind": "Button",
                       "physicalName": "Q4",
-                      "logicalName": "⚙ 設定",
+                      "logicalName": "設定",
                       "partType": "Text",
                       "required": false,
                       "maxLength": 0,
                       "minLength": 0,
                       "options": "",
-                      "captionVisible": false,
+                      "captionVisible": true,
                       "visible": true,
-                      "captionPercentage": "0%",
-                      "className": ""
+                      "skipValidation": true,
+                      "icon": "grid",
+                      "className": "hu-qbtn"
                     }
                   ]
                 }

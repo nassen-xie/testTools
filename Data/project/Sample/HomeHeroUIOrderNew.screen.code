@@ -1,4 +1,14 @@
+// 受注登録（03 HeroUI Pro）
 Event Form.Load
-    &Order.EstimateDate = Now
+    &Order.EstimateDate = Today
+    &Order.Status = "進行中"
     &Order.TransactionKbn = "01"
+End Event
+
+Event btnSave.Click
+    Msg("受注を登録しました")
+End Event
+
+Event btnCancel.Click
+    HomeHeroUIOrders.Call()
 End Event

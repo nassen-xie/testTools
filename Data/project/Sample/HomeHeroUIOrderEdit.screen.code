@@ -1,8 +1,19 @@
+// 受注編集（03 HeroUI Pro）
 Event Form.Load
     &Order.EstimateCD = "ORD-2841"
     &Order.CustomerCD = "株式会社ミナト商事"
-    &Order.EstimateDate = Now
+    &Order.ProductNm = "エンタープライズプラン（年額）"
+    &Order.EstimateDate = Today
     &Order.UserCD = "佐藤 健"
     &Order.TransactionKbn = "01"
+    &Order.Status = "完了"
     &Order.Amount = 248000.0
+End Event
+
+Event btnSave.Click
+    Msg("受注を保存しました")
+End Event
+
+Event btnCancel.Click
+    HomeHeroUIDetail.Call()
 End Event

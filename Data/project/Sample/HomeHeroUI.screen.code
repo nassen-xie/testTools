@@ -1,5 +1,42 @@
+// ホーム（03 HeroUI Pro）
 Event Form.Load
     loadHome
+End Event
+
+Event btnRange.Click
+    Msg("過去30日のデータを表示しています")
+End Event
+
+Event btnExport.Click
+    Msg("ホームのデータを書き出しました")
+End Event
+
+Event btnNew.Click
+    Msg("新しいレポートを作成します")
+End Event
+
+Event btnCheck.Click
+    Msg("アップセル対象のアカウントを確認します")
+End Event
+
+Event btnCloseAI.Click
+    Msg("AI インサイトを閉じました")
+End Event
+
+Event Q1.Click
+    HomeHeroUIOrderNew.Call()
+End Event
+
+Event Q2.Click
+    Msg("メンバーを招待します")
+End Event
+
+Event Q3.Click
+    Msg("レポートを作成します")
+End Event
+
+Event Q4.Click
+    Msg("ワークスペース設定を開きます")
 End Event
 
 Sub loadHome

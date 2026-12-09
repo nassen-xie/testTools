@@ -1,55 +1,123 @@
+// 受注一覧（03 HeroUI Pro）
 Event Form.Load
+    &FilterStatus = "all"
+    &Period = "all"
+    &SortBy = "new"
+    &DateFrom = CDate("2026/11/01")
+    &DateTo = CDate("2026/11/11")
+    &TimeFrom = "09:00"
+    &TimeTo = "18:00"
     loadOrders
+End Event
+
+Event btnSearch.Click
+    loadOrders
+End Event
+
+Event btnClear.Click
+    &Keyword.SetEmpty()
+    &FilterCustomer.SetEmpty()
+    &FilterStatus.SetEmpty()
+    &FilterUser.SetEmpty()
+    &DateFrom.SetEmpty()
+    &DateTo.SetEmpty()
+    &TimeFrom.SetEmpty()
+    &TimeTo.SetEmpty()
+    &Period = "all"
+    &FlagUnprocessed = False
+    &FlagInvoiced = False
+    &FlagReturned = False
+    loadOrders
+End Event
+
+Event btnCsv.Click
+    Msg("受注の一覧を CSV に書き出しました")
+End Event
+
+Event btnFilter.Click
+    Msg("絞り込み条件を追加します")
+End Event
+
+Event btnNewOrder.Click
+    HomeHeroUIOrderNew.Call()
+End Event
+
+Event &Orders.btnDetail.Click
+    HomeHeroUIDetail.Call()
 End Event
 
 Sub loadOrders
     &Orders.Clear()
+
     &OrdersRow.EstimateCD = "ORD-2841"
     &OrdersRow.CustomerCD = "株式会社ミナト商事"
+    &OrdersRow.ProductNm = "エンタープライズプラン（年額）"
     &OrdersRow.Amount = 248000.0
-    &OrdersRow.EstimateDate = Now
+    &OrdersRow.Status = "完了"
+    &OrdersRow.EstimateDate = CDate("2026/11/11")
     &OrdersRow.UserNm = "佐藤 健"
     &Orders.Add(&OrdersRow)
+
     &OrdersRow.EstimateCD = "ORD-2840"
     &OrdersRow.CustomerCD = "青葉デザイン合同会社"
+    &OrdersRow.ProductNm = "チームプラン · 12シート"
     &OrdersRow.Amount = 96500.0
-    &OrdersRow.EstimateDate = Now
+    &OrdersRow.Status = "進行中"
+    &OrdersRow.EstimateDate = CDate("2026/11/11")
     &OrdersRow.UserNm = "田中 美咲"
     &Orders.Add(&OrdersRow)
+
     &OrdersRow.EstimateCD = "ORD-2839"
     &OrdersRow.CustomerCD = "株式会社ノースフィールド"
+    &OrdersRow.ProductNm = "エンタープライズプラン（年額）"
     &OrdersRow.Amount = 512000.0
-    &OrdersRow.EstimateDate = Now
+    &OrdersRow.Status = "完了"
+    &OrdersRow.EstimateDate = CDate("2026/11/10")
     &OrdersRow.UserNm = "中村 亮"
     &Orders.Add(&OrdersRow)
+
     &OrdersRow.EstimateCD = "ORD-2838"
     &OrdersRow.CustomerCD = "山田物産株式会社"
+    &OrdersRow.ProductNm = "スタータープラン"
     &OrdersRow.Amount = 74800.0
-    &OrdersRow.EstimateDate = Now
+    &OrdersRow.Status = "保留"
+    &OrdersRow.EstimateDate = CDate("2026/11/10")
     &OrdersRow.UserNm = "山本 葵"
     &Orders.Add(&OrdersRow)
+
     &OrdersRow.EstimateCD = "ORD-2837"
     &OrdersRow.CustomerCD = "株式会社アオバ"
+    &OrdersRow.ProductNm = "チームプラン · 8シート"
     &OrdersRow.Amount = 183200.0
-    &OrdersRow.EstimateDate = Now
+    &OrdersRow.Status = "進行中"
+    &OrdersRow.EstimateDate = CDate("2026/11/09")
     &OrdersRow.UserNm = "佐藤 健"
     &Orders.Add(&OrdersRow)
+
     &OrdersRow.EstimateCD = "ORD-2836"
     &OrdersRow.CustomerCD = "合同会社ハルカ"
+    &OrdersRow.ProductNm = "アナリティクス追加"
     &OrdersRow.Amount = 61600.0
-    &OrdersRow.EstimateDate = Now
+    &OrdersRow.Status = "完了"
+    &OrdersRow.EstimateDate = CDate("2026/11/09")
     &OrdersRow.UserNm = "田中 美咲"
     &Orders.Add(&OrdersRow)
+
     &OrdersRow.EstimateCD = "ORD-2835"
     &OrdersRow.CustomerCD = "株式会社ミナト物流"
+    &OrdersRow.ProductNm = "物流モジュール"
     &OrdersRow.Amount = 42900.0
-    &OrdersRow.EstimateDate = Now
+    &OrdersRow.Status = "完了"
+    &OrdersRow.EstimateDate = CDate("2026/11/09")
     &OrdersRow.UserNm = "中村 亮"
     &Orders.Add(&OrdersRow)
+
     &OrdersRow.EstimateCD = "ORD-2834"
     &OrdersRow.CustomerCD = "株式会社ノース"
+    &OrdersRow.ProductNm = "エンタープライズプラン（年額）"
     &OrdersRow.Amount = 128000.0
-    &OrdersRow.EstimateDate = Now
+    &OrdersRow.Status = "進行中"
+    &OrdersRow.EstimateDate = CDate("2026/11/08")
     &OrdersRow.UserNm = "山本 葵"
     &Orders.Add(&OrdersRow)
 End Sub

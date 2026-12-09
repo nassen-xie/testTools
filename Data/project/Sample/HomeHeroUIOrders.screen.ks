@@ -1,401 +1,844 @@
 {
-    "screenId":  "HomeHeroUIOrders",
-    "screenName":  "受注一覧（03 HeroUI Pro）",
-    "baseLayout":  "WebPageLayoutForList",
-    "baseTemplate":  "ThemeHeroUI",
-    "variables":  [
-                      {
-                          "logicalName":  "検索条件",
-                          "physicalName":  "Order",
-                          "baseType":  "SampleEstimateSDT",
-                          "dataType":  "",
-                          "isArray":  false
-                      },
-                      {
-                          "logicalName":  "受注",
-                          "physicalName":  "Orders",
-                          "baseType":  "SampleEstimateSDT",
-                          "dataType":  "",
-                          "isArray":  true
-                      },
-                      {
-                          "logicalName":  "受注行",
-                          "physicalName":  "OrdersRow",
-                          "baseType":  "SampleEstimateSDT",
-                          "dataType":  "",
-                          "isArray":  false
-                      }
-                  ],
-    "interface":  [
-
-                  ],
-    "nodes":  [
-                  {
-                      "kind":  "Table",
-                      "physicalName":  "TableMain",
-                      "logicalName":  "",
-                      "partType":  "Text",
-                      "required":  false,
-                      "maxLength":  0,
-                      "minLength":  0,
-                      "options":  "",
-                      "captionVisible":  false,
-                      "visible":  true,
-                      "columns":  1,
-                      "children":  [
-                                       {
-                                           "kind":  "Table",
-                                           "physicalName":  "PageHead",
-                                           "logicalName":  "",
-                                           "partType":  "Text",
-                                           "required":  false,
-                                           "maxLength":  0,
-                                           "minLength":  0,
-                                           "options":  "",
-                                           "captionVisible":  false,
-                                           "visible":  true,
-                                           "columns":  2,
-                                           "children":  [
-                                                            {
-                                                                "kind":  "Table",
-                                                                "physicalName":  "PageTitle",
-                                                                "logicalName":  "",
-                                                                "partType":  "Text",
-                                                                "required":  false,
-                                                                "maxLength":  0,
-                                                                "minLength":  0,
-                                                                "options":  "",
-                                                                "captionVisible":  false,
-                                                                "visible":  true,
-                                                                "columns":  1,
-                                                                "children":  [
-                                                                                 {
-                                                                                     "kind":  "Label",
-                                                                                     "physicalName":  "ListTitle",
-                                                                                     "logicalName":  "受注一覧",
-                                                                                     "partType":  "Text",
-                                                                                     "required":  false,
-                                                                                     "maxLength":  0,
-                                                                                     "minLength":  0,
-                                                                                     "options":  "",
-                                                                                     "captionVisible":  false,
-                                                                                     "visible":  true,
-                                                                                     "captionPercentage":  "0%",
-                                                                                     "className":  "bui-page-title",
-                                                                                     "labelStyle":  "Bold"
-                                                                                 },
-                                                                                 {
-                                                                                     "kind":  "Label",
-                                                                                     "physicalName":  "ListSub",
-                                                                                     "logicalName":  "1,284件の受注・最終更新 11/11 14:32",
-                                                                                     "partType":  "Text",
-                                                                                     "required":  false,
-                                                                                     "maxLength":  0,
-                                                                                     "minLength":  0,
-                                                                                     "options":  "",
-                                                                                     "captionVisible":  false,
-                                                                                     "visible":  true,
-                                                                                     "captionPercentage":  "0%",
-                                                                                     "className":  "bui-page-sub"
-                                                                                 }
-                                                                             ]
-                                                            },
-                                                            {
-                                                                "kind":  "ButtonGroup",
-                                                                "physicalName":  "ListActions",
-                                                                "logicalName":  "",
-                                                                "partType":  "Text",
-                                                                "required":  false,
-                                                                "maxLength":  0,
-                                                                "minLength":  0,
-                                                                "options":  "",
-                                                                "captionVisible":  false,
-                                                                "visible":  true,
-                                                                "textAlign":  "Right",
-                                                                "rowGap":  "8px",
-                                                                "children":  [
-                                                                                 {
-                                                                                     "kind":  "Button",
-                                                                                     "physicalName":  "btnCsv",
-                                                                                     "logicalName":  "CSV出力",
-                                                                                     "partType":  "Text",
-                                                                                     "required":  false,
-                                                                                     "maxLength":  0,
-                                                                                     "minLength":  0,
-                                                                                     "options":  "",
-                                                                                     "captionVisible":  true,
-                                                                                     "visible":  true,
-                                                                                     "icon":  "download",
-                                                                                     "skipValidation":  true,
-                                                                                     "className":  "bui-btn-ghost"
-                                                                                 },
-                                                                                 {
-                                                                                     "kind":  "Button",
-                                                                                     "physicalName":  "btnNewOrder",
-                                                                                     "logicalName":  "新規受注",
-                                                                                     "partType":  "Text",
-                                                                                     "required":  false,
-                                                                                     "maxLength":  0,
-                                                                                     "minLength":  0,
-                                                                                     "options":  "",
-                                                                                     "captionVisible":  true,
-                                                                                     "visible":  true,
-                                                                                     "icon":  "add",
-                                                                                     "skipValidation":  true,
-                                                                                     "className":  "bui-btn-primary"
-                                                                                 }
-                                                                             ]
-                                                            }
-                                                        ]
-                                       },
-                                       {
-                                           "kind":  "Panel",
-                                           "physicalName":  "FilterCard",
-                                           "logicalName":  "検索条件",
-                                           "partType":  "Text",
-                                           "required":  false,
-                                           "maxLength":  0,
-                                           "minLength":  0,
-                                           "options":  "",
-                                           "captionVisible":  true,
-                                           "visible":  true,
-                                           "panelHeader":  "Standard",
-                                           "className":  "bui-card bui-filter",
-                                           "children":  [
-                                                            {
-                                                                "kind":  "Table",
-                                                                "physicalName":  "FilterFields",
-                                                                "logicalName":  "",
-                                                                "partType":  "Text",
-                                                                "required":  false,
-                                                                "maxLength":  0,
-                                                                "minLength":  0,
-                                                                "options":  "",
-                                                                "captionVisible":  false,
-                                                                "visible":  true,
-                                                                "columns":  4,
-                                                                "children":  [
-                                                                                 {
-                                                                                     "kind":  "Variable",
-                                                                                     "physicalName":  "FilterEstimateCD",
-                                                                                     "logicalName":  "注文番号",
-                                                                                     "partType":  "Text",
-                                                                                     "required":  false,
-                                                                                     "maxLength":  0,
-                                                                                     "minLength":  0,
-                                                                                     "options":  "",
-                                                                                     "captionVisible":  true,
-                                                                                     "visible":  true,
-                                                                                     "variable":  "Order.EstimateCD",
-                                                                                     "captionPercentage":  "25%"
-                                                                                 },
-                                                                                 {
-                                                                                     "kind":  "Variable",
-                                                                                     "physicalName":  "FilterCustomer",
-                                                                                     "logicalName":  "顧客",
-                                                                                     "partType":  "Text",
-                                                                                     "required":  false,
-                                                                                     "maxLength":  0,
-                                                                                     "minLength":  0,
-                                                                                     "options":  "",
-                                                                                     "captionVisible":  true,
-                                                                                     "visible":  true,
-                                                                                     "variable":  "Order.CustomerCD",
-                                                                                     "captionPercentage":  "25%"
-                                                                                 },
-                                                                                 {
-                                                                                     "kind":  "Variable",
-                                                                                     "physicalName":  "FilterDate",
-                                                                                     "logicalName":  "受注日",
-                                                                                     "partType":  "Date",
-                                                                                     "required":  false,
-                                                                                     "maxLength":  0,
-                                                                                     "minLength":  0,
-                                                                                     "options":  "",
-                                                                                     "captionVisible":  true,
-                                                                                     "visible":  true,
-                                                                                     "variable":  "Order.EstimateDate",
-                                                                                     "captionPercentage":  "25%"
-                                                                                 },
-                                                                                 {
-                                                                                     "kind":  "Variable",
-                                                                                     "physicalName":  "FilterUser",
-                                                                                     "logicalName":  "担当者",
-                                                                                     "partType":  "Text",
-                                                                                     "required":  false,
-                                                                                     "maxLength":  0,
-                                                                                     "minLength":  0,
-                                                                                     "options":  "",
-                                                                                     "captionVisible":  true,
-                                                                                     "visible":  true,
-                                                                                     "variable":  "Order.UserCD",
-                                                                                     "captionPercentage":  "25%"
-                                                                                 }
-                                                                             ]
-                                                            },
-                                                            {
-                                                                "kind":  "ButtonGroup",
-                                                                "physicalName":  "FilterActions",
-                                                                "logicalName":  "",
-                                                                "partType":  "Text",
-                                                                "required":  false,
-                                                                "maxLength":  0,
-                                                                "minLength":  0,
-                                                                "options":  "",
-                                                                "captionVisible":  false,
-                                                                "visible":  true,
-                                                                "textAlign":  "Right",
-                                                                "rowGap":  "6px",
-                                                                "children":  [
-                                                                                 {
-                                                                                     "kind":  "Button",
-                                                                                     "physicalName":  "btnClear",
-                                                                                     "logicalName":  "クリア",
-                                                                                     "partType":  "Text",
-                                                                                     "required":  false,
-                                                                                     "maxLength":  0,
-                                                                                     "minLength":  0,
-                                                                                     "options":  "",
-                                                                                     "captionVisible":  true,
-                                                                                     "visible":  true,
-                                                                                     "icon":  "",
-                                                                                     "skipValidation":  true,
-                                                                                     "className":  "bui-btn-ghost"
-                                                                                 },
-                                                                                 {
-                                                                                     "kind":  "Button",
-                                                                                     "physicalName":  "btnSearch",
-                                                                                     "logicalName":  "検索",
-                                                                                     "partType":  "Text",
-                                                                                     "required":  false,
-                                                                                     "maxLength":  0,
-                                                                                     "minLength":  0,
-                                                                                     "options":  "",
-                                                                                     "captionVisible":  true,
-                                                                                     "visible":  true,
-                                                                                     "icon":  "search",
-                                                                                     "skipValidation":  true,
-                                                                                     "className":  "bui-btn-primary"
-                                                                                 }
-                                                                             ]
-                                                            }
-                                                        ]
-                                       },
-                                       {
-                                           "kind":  "Panel",
-                                           "physicalName":  "ListCard",
-                                           "logicalName":  "",
-                                           "partType":  "Text",
-                                           "required":  false,
-                                           "maxLength":  0,
-                                           "minLength":  0,
-                                           "options":  "",
-                                           "captionVisible":  false,
-                                           "visible":  true,
-                                           "panelHeader":  "Standard",
-                                           "className":  "bui-card bui-list",
-                                           "children":  [
-                                                            {
-                                                                "kind":  "Label",
-                                                                "physicalName":  "ListHead",
-                                                                "logicalName":  "1,284件中 1–20件",
-                                                                "partType":  "Text",
-                                                                "required":  false,
-                                                                "maxLength":  0,
-                                                                "minLength":  0,
-                                                                "options":  "",
-                                                                "captionVisible":  false,
-                                                                "visible":  true,
-                                                                "captionPercentage":  "0%",
-                                                                "className":  "bui-list-head"
-                                                            },
-                                                            {
-                                                                "kind":  "DataGrid",
-                                                                "physicalName":  "OrdersGrid",
-                                                                "logicalName":  "受注一覧",
-                                                                "partType":  "Text",
-                                                                "required":  false,
-                                                                "maxLength":  0,
-                                                                "minLength":  0,
-                                                                "options":  "",
-                                                                "captionVisible":  false,
-                                                                "visible":  true,
-                                                                "variable":  "Orders",
-                                                                "className":  "bui-grid",
-                                                                "pageSize":  20,
-                                                                "hidePagerPageSize":  true,
-                                                                "children":  [
-                                                                                 {
-                                                                                     "kind":  "Variable",
-                                                                                     "physicalName":  "EstimateCD",
-                                                                                     "logicalName":  "注文番号",
-                                                                                     "partType":  "Text",
-                                                                                     "required":  false,
-                                                                                     "maxLength":  0,
-                                                                                     "minLength":  0,
-                                                                                     "options":  "",
-                                                                                     "captionVisible":  true,
-                                                                                     "visible":  true,
-                                                                                     "variable":  "Orders.EstimateCD"
-                                                                                 },
-                                                                                 {
-                                                                                     "kind":  "Variable",
-                                                                                     "physicalName":  "CustomerCD",
-                                                                                     "logicalName":  "顧客",
-                                                                                     "partType":  "Text",
-                                                                                     "required":  false,
-                                                                                     "maxLength":  0,
-                                                                                     "minLength":  0,
-                                                                                     "options":  "",
-                                                                                     "captionVisible":  true,
-                                                                                     "visible":  true,
-                                                                                     "variable":  "Orders.CustomerCD"
-                                                                                 },
-                                                                                 {
-                                                                                     "kind":  "Variable",
-                                                                                     "physicalName":  "Amount",
-                                                                                     "logicalName":  "金額",
-                                                                                     "partType":  "Number",
-                                                                                     "required":  false,
-                                                                                     "maxLength":  0,
-                                                                                     "minLength":  0,
-                                                                                     "options":  "",
-                                                                                     "captionVisible":  true,
-                                                                                     "visible":  true,
-                                                                                     "variable":  "Orders.Amount",
-                                                                                     "format":  "¥#,##0"
-                                                                                 },
-                                                                                 {
-                                                                                     "kind":  "Variable",
-                                                                                     "physicalName":  "EstimateDate",
-                                                                                     "logicalName":  "受注日",
-                                                                                     "partType":  "Date",
-                                                                                     "required":  false,
-                                                                                     "maxLength":  0,
-                                                                                     "minLength":  0,
-                                                                                     "options":  "",
-                                                                                     "captionVisible":  true,
-                                                                                     "visible":  true,
-                                                                                     "variable":  "Orders.EstimateDate"
-                                                                                 },
-                                                                                 {
-                                                                                     "kind":  "Variable",
-                                                                                     "physicalName":  "UserNm",
-                                                                                     "logicalName":  "担当",
-                                                                                     "partType":  "Text",
-                                                                                     "required":  false,
-                                                                                     "maxLength":  0,
-                                                                                     "minLength":  0,
-                                                                                     "options":  "",
-                                                                                     "captionVisible":  true,
-                                                                                     "visible":  true,
-                                                                                     "variable":  "Orders.UserNm"
-                                                                                 }
-                                                                             ]
-                                                            }
-                                                        ]
-                                       }
-                                   ]
-                  }
+  "screenId": "HomeHeroUIOrders",
+  "screenName": "受注一覧（03 HeroUI Pro）",
+  "baseLayout": "WebPageLayoutForList",
+  "baseTemplate": "ThemeHeroUI",
+  "variables": [
+    {
+      "logicalName": "検索条件",
+      "physicalName": "Order",
+      "baseType": "SampleEstimateSDT",
+      "dataType": "",
+      "isArray": false
+    },
+    {
+      "logicalName": "受注",
+      "physicalName": "Orders",
+      "baseType": "SampleEstimateSDT",
+      "dataType": "",
+      "isArray": true
+    },
+    {
+      "logicalName": "受注行",
+      "physicalName": "OrdersRow",
+      "baseType": "SampleEstimateSDT",
+      "dataType": "",
+      "isArray": false
+    },
+    {
+      "logicalName": "キーワード",
+      "physicalName": "Keyword",
+      "baseType": "String(100)",
+      "dataType": "",
+      "isArray": false
+    },
+    {
+      "logicalName": "顧客",
+      "physicalName": "FilterCustomer",
+      "baseType": "String(100)",
+      "dataType": "",
+      "isArray": false
+    },
+    {
+      "logicalName": "ステータス",
+      "physicalName": "FilterStatus",
+      "baseType": "String(10)",
+      "dataType": "",
+      "isArray": false,
+      "defaultValue": "all"
+    },
+    {
+      "logicalName": "担当者",
+      "physicalName": "FilterUser",
+      "baseType": "String(50)",
+      "dataType": "",
+      "isArray": false
+    },
+    {
+      "logicalName": "受注日（From）",
+      "physicalName": "DateFrom",
+      "baseType": "Date",
+      "dataType": "",
+      "isArray": false
+    },
+    {
+      "logicalName": "受注日（To）",
+      "physicalName": "DateTo",
+      "baseType": "Date",
+      "dataType": "",
+      "isArray": false
+    },
+    {
+      "logicalName": "時間（From）",
+      "physicalName": "TimeFrom",
+      "baseType": "String(5)",
+      "dataType": "",
+      "isArray": false
+    },
+    {
+      "logicalName": "時間（To）",
+      "physicalName": "TimeTo",
+      "baseType": "String(5)",
+      "dataType": "",
+      "isArray": false
+    },
+    {
+      "logicalName": "期間",
+      "physicalName": "Period",
+      "baseType": "String(10)",
+      "dataType": "",
+      "isArray": false,
+      "defaultValue": "all"
+    },
+    {
+      "logicalName": "未処理のみ",
+      "physicalName": "FlagUnprocessed",
+      "baseType": "Boolean",
+      "dataType": "",
+      "isArray": false
+    },
+    {
+      "logicalName": "請求書発行済み",
+      "physicalName": "FlagInvoiced",
+      "baseType": "Boolean",
+      "dataType": "",
+      "isArray": false
+    },
+    {
+      "logicalName": "返品あり",
+      "physicalName": "FlagReturned",
+      "baseType": "Boolean",
+      "dataType": "",
+      "isArray": false
+    },
+    {
+      "logicalName": "並び替え",
+      "physicalName": "SortBy",
+      "baseType": "String(20)",
+      "dataType": "",
+      "isArray": false
+    }
+  ],
+  "interface": [],
+  "nodes": [
+    {
+      "kind": "Table",
+      "physicalName": "TableMain",
+      "logicalName": "",
+      "partType": "Text",
+      "required": false,
+      "maxLength": 0,
+      "minLength": 0,
+      "options": "",
+      "captionVisible": false,
+      "visible": true,
+      "columns": 1,
+      "className": "hu-page hu-list",
+      "children": [
+        {
+          "kind": "Table",
+          "physicalName": "PageHead",
+          "logicalName": "",
+          "partType": "Text",
+          "required": false,
+          "maxLength": 0,
+          "minLength": 0,
+          "options": "",
+          "captionVisible": false,
+          "visible": true,
+          "columns": 2,
+          "className": "hu-pagehead",
+          "columnWidths": "1fr,auto",
+          "children": [
+            {
+              "kind": "Table",
+              "physicalName": "PageTitle",
+              "logicalName": "",
+              "partType": "Text",
+              "required": false,
+              "maxLength": 0,
+              "minLength": 0,
+              "options": "",
+              "captionVisible": false,
+              "visible": true,
+              "columns": 1,
+              "className": "hu-head-text",
+              "children": [
+                {
+                  "kind": "Label",
+                  "physicalName": "ListTitle",
+                  "logicalName": "受注一覧",
+                  "partType": "Text",
+                  "required": false,
+                  "maxLength": 0,
+                  "minLength": 0,
+                  "options": "",
+                  "captionVisible": false,
+                  "visible": true,
+                  "captionPercentage": "0%",
+                  "className": "hu-lbl hu-title"
+                },
+                {
+                  "kind": "Label",
+                  "physicalName": "ListSub",
+                  "logicalName": "1,284件の受注 · 最終更新 11/11 14:32",
+                  "partType": "Text",
+                  "required": false,
+                  "maxLength": 0,
+                  "minLength": 0,
+                  "options": "",
+                  "captionVisible": false,
+                  "visible": true,
+                  "captionPercentage": "0%",
+                  "className": "hu-lbl hu-sub"
+                }
               ]
+            },
+            {
+              "kind": "ButtonGroup",
+              "physicalName": "ListActions",
+              "logicalName": "",
+              "partType": "Text",
+              "required": false,
+              "maxLength": 0,
+              "minLength": 0,
+              "options": "",
+              "captionVisible": false,
+              "visible": true,
+              "textAlign": "Right",
+              "rowGap": "8px",
+              "className": "hu-head-actions",
+              "children": [
+                {
+                  "kind": "Button",
+                  "physicalName": "btnCsv",
+                  "logicalName": "CSV出力",
+                  "partType": "Text",
+                  "required": false,
+                  "maxLength": 0,
+                  "minLength": 0,
+                  "options": "",
+                  "captionVisible": true,
+                  "visible": true,
+                  "skipValidation": true,
+                  "icon": "download",
+                  "className": "hu-btn"
+                },
+                {
+                  "kind": "Button",
+                  "physicalName": "btnNewOrder",
+                  "logicalName": "新規受注",
+                  "partType": "Text",
+                  "required": false,
+                  "maxLength": 0,
+                  "minLength": 0,
+                  "options": "",
+                  "captionVisible": true,
+                  "visible": true,
+                  "skipValidation": true,
+                  "icon": "add",
+                  "className": "hu-btn hu-btn-primary"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Table",
+          "physicalName": "Body",
+          "logicalName": "",
+          "partType": "Text",
+          "required": false,
+          "maxLength": 0,
+          "minLength": 0,
+          "options": "",
+          "captionVisible": false,
+          "visible": true,
+          "columns": 2,
+          "className": "hu-list-body",
+          "columnWidths": "300px,1fr",
+          "children": [
+            {
+              "kind": "Panel",
+              "physicalName": "FilterCard",
+              "logicalName": "検索条件",
+              "partType": "Text",
+              "required": false,
+              "maxLength": 0,
+              "minLength": 0,
+              "options": "",
+              "captionVisible": true,
+              "visible": true,
+              "panelHeader": "Standard",
+              "className": "hu-card hu-filter",
+              "children": [
+                {
+                  "kind": "Label",
+                  "physicalName": "FilterHint",
+                  "logicalName": "8件の条件",
+                  "partType": "Text",
+                  "required": false,
+                  "maxLength": 0,
+                  "minLength": 0,
+                  "options": "",
+                  "captionVisible": false,
+                  "visible": true,
+                  "captionPercentage": "0%",
+                  "className": "hu-lbl hu-filter-count"
+                },
+                {
+                  "kind": "Table",
+                  "physicalName": "FilterFields",
+                  "logicalName": "",
+                  "partType": "Text",
+                  "required": false,
+                  "maxLength": 0,
+                  "minLength": 0,
+                  "options": "",
+                  "captionVisible": false,
+                  "visible": true,
+                  "columns": 1,
+                  "className": "hu-filter-fields",
+                  "children": [
+                    {
+                      "kind": "Variable",
+                      "physicalName": "FilterKeyword",
+                      "logicalName": "キーワード",
+                      "partType": "Text",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": true,
+                      "visible": true,
+                      "variable": "Keyword",
+                      "className": "hu-field hu-field-kw",
+                      "placeholder": "注文番号・顧客名・商品名"
+                    },
+                    {
+                      "kind": "Variable",
+                      "physicalName": "FilterCustomerField",
+                      "logicalName": "顧客",
+                      "partType": "Text",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": true,
+                      "visible": true,
+                      "variable": "FilterCustomer",
+                      "className": "hu-field",
+                      "placeholder": "すべての顧客"
+                    },
+                    {
+                      "kind": "Variable",
+                      "physicalName": "FilterStatusField",
+                      "logicalName": "ステータス",
+                      "partType": "ComboBox",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "all=すべて, done=完了, prog=進行中, hold=保留",
+                      "captionVisible": true,
+                      "visible": true,
+                      "variable": "FilterStatus",
+                      "className": "hu-field"
+                    },
+                    {
+                      "kind": "Variable",
+                      "physicalName": "FilterUserField",
+                      "logicalName": "担当者",
+                      "partType": "Text",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": true,
+                      "visible": true,
+                      "variable": "FilterUser",
+                      "className": "hu-field",
+                      "placeholder": "すべての担当者"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Table",
+                  "physicalName": "DateRow",
+                  "logicalName": "",
+                  "partType": "Text",
+                  "required": false,
+                  "maxLength": 0,
+                  "minLength": 0,
+                  "options": "",
+                  "captionVisible": false,
+                  "visible": true,
+                  "columns": 2,
+                  "className": "hu-filter-row",
+                  "columnWidths": "1fr,1fr",
+                  "children": [
+                    {
+                      "kind": "Variable",
+                      "physicalName": "FilterDateFrom",
+                      "logicalName": "受注日（From）",
+                      "partType": "Date",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": true,
+                      "visible": true,
+                      "variable": "DateFrom",
+                      "className": "hu-field"
+                    },
+                    {
+                      "kind": "Variable",
+                      "physicalName": "FilterDateTo",
+                      "logicalName": "受注日（To）",
+                      "partType": "Date",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": true,
+                      "visible": true,
+                      "variable": "DateTo",
+                      "className": "hu-field"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Table",
+                  "physicalName": "TimeRow",
+                  "logicalName": "",
+                  "partType": "Text",
+                  "required": false,
+                  "maxLength": 0,
+                  "minLength": 0,
+                  "options": "",
+                  "captionVisible": false,
+                  "visible": true,
+                  "columns": 2,
+                  "className": "hu-filter-row",
+                  "columnWidths": "1fr,1fr",
+                  "children": [
+                    {
+                      "kind": "Variable",
+                      "physicalName": "FilterTimeFrom",
+                      "logicalName": "時間（From）",
+                      "partType": "Text",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": true,
+                      "visible": true,
+                      "variable": "TimeFrom",
+                      "className": "hu-field",
+                      "placeholder": "09:00"
+                    },
+                    {
+                      "kind": "Variable",
+                      "physicalName": "FilterTimeTo",
+                      "logicalName": "時間（To）",
+                      "partType": "Text",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": true,
+                      "visible": true,
+                      "variable": "TimeTo",
+                      "className": "hu-field",
+                      "placeholder": "18:00"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Variable",
+                  "physicalName": "FilterPeriod",
+                  "logicalName": "期間",
+                  "partType": "Radio",
+                  "required": false,
+                  "maxLength": 0,
+                  "minLength": 0,
+                  "options": "all=すべて, month=今月, last=先月",
+                  "captionVisible": true,
+                  "visible": true,
+                  "variable": "Period",
+                  "className": "hu-field hu-radios"
+                },
+                {
+                  "kind": "Table",
+                  "physicalName": "Flags",
+                  "logicalName": "",
+                  "partType": "Text",
+                  "required": false,
+                  "maxLength": 0,
+                  "minLength": 0,
+                  "options": "",
+                  "captionVisible": false,
+                  "visible": true,
+                  "columns": 1,
+                  "className": "hu-flags",
+                  "children": [
+                    {
+                      "kind": "Label",
+                      "physicalName": "FlagsLabel",
+                      "logicalName": "フラグ",
+                      "partType": "Text",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": false,
+                      "visible": true,
+                      "captionPercentage": "0%",
+                      "className": "hu-lbl hu-field-label"
+                    },
+                    {
+                      "kind": "Variable",
+                      "physicalName": "FlagUnprocessedField",
+                      "logicalName": "未処理のみ",
+                      "partType": "Checkbox",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": true,
+                      "visible": true,
+                      "variable": "FlagUnprocessed",
+                      "className": "hu-check"
+                    },
+                    {
+                      "kind": "Variable",
+                      "physicalName": "FlagInvoicedField",
+                      "logicalName": "請求書発行済み",
+                      "partType": "Checkbox",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": true,
+                      "visible": true,
+                      "variable": "FlagInvoiced",
+                      "className": "hu-check"
+                    },
+                    {
+                      "kind": "Variable",
+                      "physicalName": "FlagReturnedField",
+                      "logicalName": "返品あり",
+                      "partType": "Checkbox",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": true,
+                      "visible": true,
+                      "variable": "FlagReturned",
+                      "className": "hu-check"
+                    }
+                  ]
+                },
+                {
+                  "kind": "ButtonGroup",
+                  "physicalName": "FilterActions",
+                  "logicalName": "",
+                  "partType": "Text",
+                  "required": false,
+                  "maxLength": 0,
+                  "minLength": 0,
+                  "options": "",
+                  "captionVisible": false,
+                  "visible": true,
+                  "textAlign": "Right",
+                  "rowGap": "8px",
+                  "className": "hu-filter-actions",
+                  "children": [
+                    {
+                      "kind": "Button",
+                      "physicalName": "btnClear",
+                      "logicalName": "クリア",
+                      "partType": "Text",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": true,
+                      "visible": true,
+                      "skipValidation": true,
+                      "className": "hu-btn hu-btn-ghost"
+                    },
+                    {
+                      "kind": "Button",
+                      "physicalName": "btnSearch",
+                      "logicalName": "検索",
+                      "partType": "Text",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": true,
+                      "visible": true,
+                      "skipValidation": true,
+                      "icon": "search",
+                      "className": "hu-btn hu-btn-primary"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "Panel",
+              "physicalName": "ListCard",
+              "logicalName": "",
+              "partType": "Text",
+              "required": false,
+              "maxLength": 0,
+              "minLength": 0,
+              "options": "",
+              "captionVisible": false,
+              "visible": true,
+              "panelHeader": "Standard",
+              "className": "hu-card hu-results",
+              "children": [
+                {
+                  "kind": "Table",
+                  "physicalName": "ResultBar",
+                  "logicalName": "",
+                  "partType": "Text",
+                  "required": false,
+                  "maxLength": 0,
+                  "minLength": 0,
+                  "options": "",
+                  "captionVisible": false,
+                  "visible": true,
+                  "columns": 2,
+                  "className": "hu-result-bar",
+                  "columnWidths": "1fr,auto",
+                  "children": [
+                    {
+                      "kind": "Label",
+                      "physicalName": "Found",
+                      "logicalName": "1,284件中 1–20件",
+                      "partType": "Text",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": false,
+                      "visible": true,
+                      "captionPercentage": "0%",
+                      "className": "hu-lbl hu-found"
+                    },
+                    {
+                      "kind": "Table",
+                      "physicalName": "ResultTools",
+                      "logicalName": "",
+                      "partType": "Text",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": false,
+                      "visible": true,
+                      "columns": 3,
+                      "className": "hu-result-tools",
+                      "columnWidths": "auto,auto,auto",
+                      "children": [
+                        {
+                          "kind": "Button",
+                          "physicalName": "btnFilter",
+                          "logicalName": "絞り込み",
+                          "partType": "Text",
+                          "required": false,
+                          "maxLength": 0,
+                          "minLength": 0,
+                          "options": "",
+                          "captionVisible": true,
+                          "visible": true,
+                          "skipValidation": true,
+                          "icon": "filter",
+                          "className": "hu-mini"
+                        },
+                        {
+                          "kind": "Variable",
+                          "physicalName": "SortField",
+                          "logicalName": "並び替え",
+                          "partType": "ComboBox",
+                          "required": false,
+                          "maxLength": 0,
+                          "minLength": 0,
+                          "options": "new=新しい順, amount=金額の高い順, customer=顧客名順",
+                          "captionVisible": false,
+                          "visible": true,
+                          "variable": "SortBy",
+                          "className": "hu-sort"
+                        },
+                        {
+                          "kind": "Label",
+                          "physicalName": "Selected",
+                          "logicalName": "2件選択中",
+                          "partType": "Text",
+                          "required": false,
+                          "maxLength": 0,
+                          "minLength": 0,
+                          "options": "",
+                          "captionVisible": false,
+                          "visible": true,
+                          "captionPercentage": "0%",
+                          "className": "hu-lbl hu-selected"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "DataGrid",
+                  "physicalName": "OrdersGrid",
+                  "logicalName": "",
+                  "partType": "Text",
+                  "required": false,
+                  "maxLength": 0,
+                  "minLength": 0,
+                  "options": "",
+                  "captionVisible": false,
+                  "visible": true,
+                  "variable": "Orders",
+                  "sortable": false,
+                  "pageSize": 20,
+                  "hidePagerPageSize": true,
+                  "columnPercents": "EstimateCD=11,EstimateDate=10,CustomerCD=21,ProductNm=16,Amount=10,Status=10,UserNm=10",
+                  "className": "hu-grid",
+                  "children": [
+                    {
+                      "kind": "Variable",
+                      "physicalName": "EstimateCD",
+                      "logicalName": "注文番号",
+                      "partType": "Text",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": true,
+                      "visible": true,
+                      "variable": "Orders.EstimateCD"
+                    },
+                    {
+                      "kind": "Variable",
+                      "physicalName": "EstimateDate",
+                      "logicalName": "受注日時",
+                      "partType": "Text",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": true,
+                      "visible": true,
+                      "variable": "Orders.EstimateDate"
+                    },
+                    {
+                      "kind": "Variable",
+                      "physicalName": "CustomerCD",
+                      "logicalName": "顧客",
+                      "partType": "Text",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": true,
+                      "visible": true,
+                      "variable": "Orders.CustomerCD"
+                    },
+                    {
+                      "kind": "Variable",
+                      "physicalName": "ProductNm",
+                      "logicalName": "商品",
+                      "partType": "Text",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": true,
+                      "visible": true,
+                      "variable": "Orders.ProductNm"
+                    },
+                    {
+                      "kind": "Variable",
+                      "physicalName": "Amount",
+                      "logicalName": "金額",
+                      "partType": "Number",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": true,
+                      "visible": true,
+                      "variable": "Orders.Amount",
+                      "format": "¥#,##0"
+                    },
+                    {
+                      "kind": "Variable",
+                      "physicalName": "Status",
+                      "logicalName": "ステータス",
+                      "partType": "Text",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": true,
+                      "visible": true,
+                      "variable": "Orders.Status"
+                    },
+                    {
+                      "kind": "Variable",
+                      "physicalName": "UserNm",
+                      "logicalName": "担当",
+                      "partType": "Text",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": true,
+                      "visible": true,
+                      "variable": "Orders.UserNm"
+                    },
+                    {
+                      "kind": "BtnPanel",
+                      "physicalName": "btnPanel",
+                      "logicalName": "",
+                      "partType": "Text",
+                      "required": false,
+                      "maxLength": 0,
+                      "minLength": 0,
+                      "options": "",
+                      "captionVisible": false,
+                      "visible": true,
+                      "children": [
+                        {
+                          "kind": "Button",
+                          "physicalName": "btnDetail",
+                          "logicalName": "詳細",
+                          "partType": "Text",
+                          "required": false,
+                          "maxLength": 0,
+                          "minLength": 0,
+                          "options": "",
+                          "captionVisible": true,
+                          "visible": true,
+                          "skipValidation": true,
+                          "icon": "next",
+                          "className": "hu-row-more",
+                          "iconOnly": true
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

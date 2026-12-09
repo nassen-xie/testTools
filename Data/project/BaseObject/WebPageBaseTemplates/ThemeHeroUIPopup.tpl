@@ -8,9 +8,10 @@
     <link rel="stylesheet" th:href="@{/css/BaseStylesheet.css}"/>
     <th:block th:replace="~{parts/stylesheets :: links}"/>
 </head>
-<body class="theme-heroui theme-boardui boardui-popup">
-<div class="bui-modal hu-modal">
+<body class="theme-heroui theme-boardui hu-popup-body">
+<div class="hu-popup-shell">
     <th:block th:replace="${content}"/>
 </div>
+<th:block th:replace="~{parts/common-scripts :: scripts}"/>
 </body>
 </html>
