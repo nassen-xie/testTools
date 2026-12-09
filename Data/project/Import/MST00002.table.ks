@@ -172,7 +172,7 @@
   ],
   "references": [
     {
-      "name": "部署",
+      "name": "dept",
       "table": "MST00005",
       "on": [
         {
