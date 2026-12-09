@@ -2,7 +2,7 @@
 Sub Call
 
     Log( "getUsers")
-    For Each MST00002 , 部署 Into &Users
+    For Each MST00002 , dept Into &Users
         Where MST00002.MST00002_UserCD  Like   "%" + &pioUserCd +  "%"   When Not &pioUserCd.IsEmpty
         Where MST00002.MST00002_UserNM  Like   "%" + &poUserNm +  "%"   When Not &poUserNm.IsEmpty
         Where MST00002.MST00002_DelFlg  = DelFlg.Act
