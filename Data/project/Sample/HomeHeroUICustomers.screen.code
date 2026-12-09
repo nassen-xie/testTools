@@ -1,0 +1,113 @@
+// 顧客（03 HeroUI Pro）
+Event Form.Load
+    &FilterPlan = "all"
+    &FilterStatus = "all"
+    &SortBy = "new"
+    loadCustomers
+End Event
+
+Event btnSearch.Click
+    loadCustomers
+End Event
+
+Event btnClear.Click
+    &Keyword.SetEmpty()
+    &FilterPlan = "all"
+    &FilterStatus = "all"
+    &SortBy = "new"
+    loadCustomers
+End Event
+
+Event btnCsv.Click
+    Msg("顧客の一覧を CSV に書き出しました")
+End Event
+
+Event btnNew.Click
+    Msg("新しい顧客を登録します")
+End Event
+
+Event btnFilter.Click
+    Msg("絞り込み条件を追加します")
+End Event
+
+Event btnExport.Click
+    Msg("顧客の一覧を書き出しました")
+End Event
+
+Event &Customers.btnDetail.Click
+    Msg("顧客の詳細を開きます")
+End Event
+
+Sub loadCustomers
+    &Customers.Clear()
+
+    &CustomersRow.UserCd = "CUST-0182"
+    &CustomersRow.UserNm = "株式会社ミナト商事"
+    &CustomersRow.Plan = "エンタープライズ"
+    &CustomersRow.Status = "契約中"
+    &CustomersRow.Address = "東京都港区芝浦 1-2-3"
+    &CustomersRow.Amount = 248000.0
+    &CustomersRow.LastOrder = CDate("2026/11/11")
+    &CustomersRow.Mail = "yamada@minato-t.co.jp"
+    &Customers.Add(&CustomersRow)
+
+    &CustomersRow.UserCd = "CUST-0183"
+    &CustomersRow.UserNm = "青葉デザイン合同会社"
+    &CustomersRow.Plan = "チーム"
+    &CustomersRow.Status = "契約中"
+    &CustomersRow.Address = "東京都目黒区青葉台 2-10-1"
+    &CustomersRow.Amount = 96500.0
+    &CustomersRow.LastOrder = CDate("2026/11/11")
+    &CustomersRow.Mail = "info@aoba-design.jp"
+    &Customers.Add(&CustomersRow)
+
+    &CustomersRow.UserCd = "CUST-0184"
+    &CustomersRow.UserNm = "株式会社ノースフィールド"
+    &CustomersRow.Plan = "エンタープライズ"
+    &CustomersRow.Status = "契約中"
+    &CustomersRow.Address = "北海道札幌市中央区北3条 4-1"
+    &CustomersRow.Amount = 512000.0
+    &CustomersRow.LastOrder = CDate("2026/11/10")
+    &CustomersRow.Mail = "contact@northfield.co.jp"
+    &Customers.Add(&CustomersRow)
+
+    &CustomersRow.UserCd = "CUST-0185"
+    &CustomersRow.UserNm = "山田物産株式会社"
+    &CustomersRow.Plan = "スターター"
+    &CustomersRow.Status = "トライアル"
+    &CustomersRow.Address = "大阪府大阪市北区梅田 1-2-3"
+    &CustomersRow.Amount = 74800.0
+    &CustomersRow.LastOrder = CDate("2026/11/10")
+    &CustomersRow.Mail = "sales@yamada-bs.co.jp"
+    &Customers.Add(&CustomersRow)
+
+    &CustomersRow.UserCd = "CUST-0186"
+    &CustomersRow.UserNm = "株式会社アオバ"
+    &CustomersRow.Plan = "チーム"
+    &CustomersRow.Status = "契約中"
+    &CustomersRow.Address = "東京都渋谷区神宮前 5-6-7"
+    &CustomersRow.Amount = 183200.0
+    &CustomersRow.LastOrder = CDate("2026/11/09")
+    &CustomersRow.Mail = "hello@aoba.co.jp"
+    &Customers.Add(&CustomersRow)
+
+    &CustomersRow.UserCd = "CUST-0187"
+    &CustomersRow.UserNm = "合同会社ハルカ"
+    &CustomersRow.Plan = "スターター"
+    &CustomersRow.Status = "解約"
+    &CustomersRow.Address = "福岡県福岡市博多区博多駅前 2-8-1"
+    &CustomersRow.Amount = 61600.0
+    &CustomersRow.LastOrder = CDate("2026/11/09")
+    &CustomersRow.Mail = "info@haruka.llc"
+    &Customers.Add(&CustomersRow)
+
+    &CustomersRow.UserCd = "CUST-0188"
+    &CustomersRow.UserNm = "株式会社ミナト物流"
+    &CustomersRow.Plan = "チーム"
+    &CustomersRow.Status = "契約中"
+    &CustomersRow.Address = "東京都江東区豊洲 3-2-1"
+    &CustomersRow.Amount = 128000.0
+    &CustomersRow.LastOrder = CDate("2026/11/08")
+    &CustomersRow.Mail = "logi@minato-logi.co.jp"
+    &Customers.Add(&CustomersRow)
+End Sub

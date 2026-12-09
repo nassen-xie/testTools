@@ -1,0 +1,66 @@
+// 分析（03 HeroUI Pro）
+Event Form.Load
+    loadCharts
+End Event
+
+Event btnRange.Click
+    Msg("過去30日の分析を表示しています")
+End Event
+
+Event btnExport.Click
+    Msg("分析レポートを書き出しました")
+End Event
+
+Event btnInsight.Click
+    Msg("インサイトの詳細レポートを開きます")
+End Event
+
+Sub loadCharts
+    &HomeChart.Clear()
+    &HomeChartRow.Month = "4月"
+    &HomeChartRow.Sales = 120000.0
+    &HomeChartRow.Budget = 108000.0
+    &HomeChart.Add(&HomeChartRow)
+    &HomeChartRow.Month = "5月"
+    &HomeChartRow.Sales = 145000.0
+    &HomeChartRow.Budget = 130500.0
+    &HomeChart.Add(&HomeChartRow)
+    &HomeChartRow.Month = "6月"
+    &HomeChartRow.Sales = 138000.0
+    &HomeChartRow.Budget = 124200.0
+    &HomeChart.Add(&HomeChartRow)
+    &HomeChartRow.Month = "7月"
+    &HomeChartRow.Sales = 170000.0
+    &HomeChartRow.Budget = 153000.0
+    &HomeChart.Add(&HomeChartRow)
+    &HomeChartRow.Month = "8月"
+    &HomeChartRow.Sales = 165000.0
+    &HomeChartRow.Budget = 148500.0
+    &HomeChart.Add(&HomeChartRow)
+    &HomeChartRow.Month = "9月"
+    &HomeChartRow.Sales = 198000.0
+    &HomeChartRow.Budget = 178200.0
+    &HomeChart.Add(&HomeChartRow)
+    &HomeChartRow.Month = "10月"
+    &HomeChartRow.Sales = 225000.0
+    &HomeChartRow.Budget = 202500.0
+    &HomeChart.Add(&HomeChartRow)
+    &HomeChartRow.Month = "11月"
+    &HomeChartRow.Sales = 284920.0
+    &HomeChartRow.Budget = 256428.0
+    &HomeChart.Add(&HomeChartRow)
+
+    &ChannelChart.Clear()
+    &ChannelChartRow.Month = "Web 42%"
+    &ChannelChartRow.Sales = 42.0
+    &ChannelChart.Add(&ChannelChartRow)
+    &ChannelChartRow.Month = "代理店 28%"
+    &ChannelChartRow.Sales = 28.0
+    &ChannelChart.Add(&ChannelChartRow)
+    &ChannelChartRow.Month = "紹介 18%"
+    &ChannelChartRow.Sales = 18.0
+    &ChannelChart.Add(&ChannelChartRow)
+    &ChannelChartRow.Month = "広告 12%"
+    &ChannelChartRow.Sales = 12.0
+    &ChannelChart.Add(&ChannelChartRow)
+End Sub

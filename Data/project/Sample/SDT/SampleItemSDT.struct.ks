@@ -36,6 +36,27 @@
       "baseType": "Number(15,3)",
       "dataType": "DECIMAL(18,3)",
       "isArray": false
+    },
+    {
+      "logicalName": "カテゴリ",
+      "physicalName": "Category",
+      "baseType": "String(30)",
+      "dataType": "VARCHAR(30)",
+      "isArray": false
+    },
+    {
+      "logicalName": "在庫数",
+      "physicalName": "Stock",
+      "baseType": "Number(9)",
+      "dataType": "INT",
+      "isArray": false
+    },
+    {
+      "logicalName": "ステータス",
+      "physicalName": "Status",
+      "baseType": "String(10)",
+      "dataType": "VARCHAR(10)",
+      "isArray": false
     }
   ]
 }

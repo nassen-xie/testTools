@@ -1100,3 +1100,409 @@ body.hu-popup-body {
   .theme-heroui .hu-form-grid > div { grid-template-columns: 1fr !important; }
   .hu-title { font-size: 22px; }
 }
+
+/* =====================================================================
+   Readability scale + sidebar rail + new pages (analytics / customers /
+   products / reports / team / settings)
+   ===================================================================== */
+
+/* ---------- overall scale ---------- */
+body.theme-heroui { font-size: 13.5px; }
+.theme-heroui .hu-sidebar { width: 264px; padding: 22px 16px 18px; }
+.theme-heroui .hu-main { margin-left: 264px; padding: 0 34px 28px; }
+.theme-heroui .hu-topbar { height: 68px; }
+.theme-heroui .hu-brand-name { font-size: 19px; }
+.theme-heroui .hu-orb { width: 34px; height: 34px; }
+.theme-heroui .hu-brand-pro { font-size: 8.5px; }
+.theme-heroui .hu-workspace { height: 46px; margin-top: 20px; }
+.theme-heroui .hu-workspace strong { font-size: 12.5px; }
+.theme-heroui .hu-workspace small { font-size: 9.5px; }
+.theme-heroui .hu-search { height: 40px; margin-top: 12px; font-size: 12px; }
+.theme-heroui .hu-nav-label { margin: 20px 10px 8px; font-size: 10px; }
+.theme-heroui .hu-nav a { min-height: 43px; padding: 0 11px; gap: 11px; font-size: 13.5px; }
+.theme-heroui .hu-nav a .hu-ico { width: 18px; height: 18px; }
+.theme-heroui .hu-badge { font-size: 10px; padding: 2px 6px; }
+.theme-heroui .hu-trial strong { font-size: 12px; }
+.theme-heroui .hu-trial p { font-size: 10px; }
+.theme-heroui .hu-user-avatar { width: 34px; height: 34px; font-size: 12px; }
+.theme-heroui .hu-user strong { font-size: 12px; }
+.theme-heroui .hu-user small { font-size: 9.5px; }
+.theme-heroui .hu-status { font-size: 10.5px; padding: 6px 11px; }
+.theme-heroui .hu-crumb { font-size: 12px; }
+.theme-heroui .hu-top-avatar { width: 34px; height: 34px; font-size: 12px; }
+
+.theme-heroui .hu-title { font-size: 34px; }
+.theme-heroui .hu-sub { margin-top: 7px; font-size: 13px; }
+.theme-heroui .hu-pagehead > div { margin: 8px 0 22px; }
+.theme-heroui .hu-head-actions { gap: 10px; }
+.theme-heroui .hu-btn { height: 38px; padding: 0 15px; border-radius: 11px; font-size: 12.5px; gap: 7px; }
+.theme-heroui .hu-btn .icon svg, .theme-heroui .hu-btn svg { width: 15px; height: 15px; }
+.theme-heroui .hu-card { border-radius: 20px !important; padding: 22px 24px !important; }
+.theme-heroui .hu-card > h2 { margin-bottom: 14px !important; font-size: 14px !important; }
+.theme-heroui .hu-period { top: 18px; right: 22px; padding: 5px 10px; font-size: 11px; }
+
+.theme-heroui .hu-sales { height: 340px; padding: 20px 24px 0 !important; }
+.theme-heroui .hu-sales-value { font-size: 40px; }
+.theme-heroui .hu-sales-value-row > div { gap: 12px; }
+.theme-heroui .hu-delta { margin-bottom: 5px; padding: 5px 9px; font-size: 11px; }
+.theme-heroui .hu-caption { margin-bottom: 8px; font-size: 11px; }
+.theme-heroui .hu-chart > div[data-chart] { height: 222px !important; }
+.theme-heroui .hu-ai { height: 340px; padding: 20px 22px !important; }
+.theme-heroui .hu-ai-tag { font-size: 10px; }
+.theme-heroui .hu-ai-headline { margin-top: 12px; font-size: 22px; }
+.theme-heroui .hu-ai-body { margin-top: 8px; font-size: 12px; }
+.theme-heroui .hu-ai-actions { margin-top: 14px; }
+.theme-heroui .hu-ai-btn { height: 34px; padding: 0 11px; font-size: 11px; border-radius: 8px; }
+.theme-heroui .hu-ai-stats { margin-top: 16px; }
+.theme-heroui .hu-ai-stat { padding: 10px 12px !important; border-radius: 11px !important; }
+.theme-heroui .hu-ai-stat-n { font-size: 19px; }
+.theme-heroui .hu-ai-stat-l { font-size: 10px; }
+.theme-heroui .hu-ai-foot { left: 22px; right: 22px; bottom: 16px; font-size: 10px; }
+
+.theme-heroui .hu-kpi { height: 240px; padding: 20px 21px !important; }
+.theme-heroui .hu-kpi-label { font-size: 12px; gap: 7px; }
+.theme-heroui .hu-kpi-label::before { width: 15px; height: 15px; border-radius: 5px; }
+.theme-heroui .hu-kpi-value { font-size: 31px; }
+.theme-heroui .hu-kpi-delta { font-size: 11px; }
+.theme-heroui .hu-kpi-sub { font-size: 10.5px; }
+.theme-heroui .hu-kpi .hu-spark { margin-top: 15px; }
+.theme-heroui .hu-spark > div[data-chart] { height: 52px !important; }
+.theme-heroui .hu-kpi-row > div { margin-top: 16px; }
+
+.theme-heroui .hu-bottom-row > div { margin-top: 16px; }
+.theme-heroui .hu-activity { height: 238px; padding: 18px 20px !important; }
+.theme-heroui .hu-activity > h2 { margin-bottom: 6px !important; }
+.theme-heroui .hu-act { min-height: 39px; font-size: 11.5px; gap: 10px; }
+.theme-heroui .hu-act::before { width: 26px; height: 26px; border-radius: 8px; font-size: 13px; }
+.theme-heroui .hu-activity-list [data-node] > .contents > div:last-child > span:last-child { top: 11px; font-size: 9.5px; }
+.theme-heroui .hu-quick { height: 238px; }
+.theme-heroui .hu-quick-list > div { height: 150px; gap: 9px; }
+.theme-heroui .hu-qbtn { padding: 11px 12px; font-size: 11px; border-radius: 12px; }
+.theme-heroui .hu-qbtn::before { width: 27px; height: 27px; font-size: 14px; }
+.theme-heroui .hu-qbtn::after { font-size: 9px; }
+
+/* ---------- sidebar rail ---------- */
+.theme-heroui .hu-topbar-toggle,
+.theme-heroui .hu-mobile-btn {
+  display: grid; width: 34px; height: 34px; flex: none; place-items: center;
+  border: 1px solid #e7e1f2; border-radius: 10px; background: #fff; color: #7c3aed; cursor: pointer;
+  box-shadow: 0 1px 2px rgba(40, 20, 80, .04);
+}
+.theme-heroui .hu-topbar-toggle:hover, .theme-heroui .hu-mobile-btn:hover { background: #faf8ff; }
+.theme-heroui .hu-topbar-toggle .hu-ico { width: 18px; height: 18px; transition: transform .2s; }
+.theme-heroui .hu-mobile-btn { display: none; }
+html.hu-sidebar-collapsed .hu-sidebar { width: 76px; padding: 22px 10px 18px; }
+html.hu-sidebar-collapsed .hu-main { margin-left: 76px; }
+html.hu-sidebar-collapsed .hu-topbar-toggle .hu-ico { transform: rotate(180deg); }
+html.hu-sidebar-collapsed .hu-sidebar:hover,
+html.hu-sidebar-collapsed .hu-sidebar:focus-within {
+  width: 264px; padding: 22px 16px 18px;
+  box-shadow: 18px 0 50px rgba(76, 29, 149, .16);
+}
+html.hu-sidebar-collapsed .hu-sidebar:not(:hover):not(:focus-within) .hu-brand-name,
+html.hu-sidebar-collapsed .hu-sidebar:not(:hover):not(:focus-within) .hu-brand-pro,
+html.hu-sidebar-collapsed .hu-sidebar:not(:hover):not(:focus-within) .hu-workspace-text,
+html.hu-sidebar-collapsed .hu-sidebar:not(:hover):not(:focus-within) .hu-workspace > svg,
+html.hu-sidebar-collapsed .hu-sidebar:not(:hover):not(:focus-within) .hu-search span,
+html.hu-sidebar-collapsed .hu-sidebar:not(:hover):not(:focus-within) .hu-search kbd,
+html.hu-sidebar-collapsed .hu-sidebar:not(:hover):not(:focus-within) .hu-nav-label,
+html.hu-sidebar-collapsed .hu-sidebar:not(:hover):not(:focus-within) .hu-nav-text,
+html.hu-sidebar-collapsed .hu-sidebar:not(:hover):not(:focus-within) .hu-badge,
+html.hu-sidebar-collapsed .hu-sidebar:not(:hover):not(:focus-within) .hu-trial,
+html.hu-sidebar-collapsed .hu-sidebar:not(:hover):not(:focus-within) .hu-user-text,
+html.hu-sidebar-collapsed .hu-sidebar:not(:hover):not(:focus-within) .hu-user > svg { display: none !important; }
+html.hu-sidebar-collapsed .hu-sidebar:not(:hover):not(:focus-within) .hu-brand { justify-content: center; padding: 0 0 18px; }
+html.hu-sidebar-collapsed .hu-sidebar:not(:hover):not(:focus-within) .hu-workspace { justify-content: center; padding: 0; }
+html.hu-sidebar-collapsed .hu-sidebar:not(:hover):not(:focus-within) .hu-search { justify-content: center; padding: 0; }
+html.hu-sidebar-collapsed .hu-sidebar:not(:hover):not(:focus-within) .hu-nav a { justify-content: center; padding: 0; gap: 0; }
+html.hu-sidebar-collapsed .hu-sidebar:not(:hover):not(:focus-within) .hu-nav a.is-active::before { top: 12px; bottom: 12px; }
+html.hu-sidebar-collapsed .hu-sidebar:not(:hover):not(:focus-within) .hu-user { justify-content: center; padding: 10px 0 0; }
+html.hu-sidebar-collapsed .hu-sidebar { transition: width .22s ease, padding .22s ease, box-shadow .22s ease; }
+.theme-heroui .hu-sidebar { transition: width .22s ease, padding .22s ease; }
+.theme-heroui .hu-main { transition: margin-left .22s ease; }
+
+/* ---------- lists / filters ---------- */
+.theme-heroui .hu-filter { padding: 18px 20px 20px !important; }
+.theme-heroui .hu-filter > h2 { margin-bottom: 16px !important; font-size: 13px !important; }
+.theme-heroui .hu-filter [data-node]:has(input.hu-field),
+.theme-heroui .hu-filter [data-node]:has(select.hu-field) { margin-bottom: 12px !important; }
+.theme-heroui .hu-page [data-node]:has(input.hu-field) > .contents > div:first-child label,
+.theme-heroui .hu-page [data-node]:has(select.hu-field) > .contents > div:first-child label { font-size: 9.5px; }
+.theme-heroui .hu-page input.hu-field:not([type="checkbox"]):not([type="radio"]),
+.theme-heroui .hu-page select.hu-field { height: 40px !important; font-size: 12px !important; border-radius: 10px !important; }
+.theme-heroui .hu-flags label { font-size: 11px; }
+.theme-heroui .hu-flags label span { font-size: 11px !important; }
+.theme-heroui .hu-filter-actions { margin-top: 14px; padding-top: 14px; }
+.theme-heroui .hu-filter-actions .hu-btn { height: 36px; font-size: 11.5px; }
+.theme-heroui .hu-filter-count { top: 18px; right: 20px; font-size: 8.5px; }
+
+.theme-heroui .hu-grid thead th { height: 40px !important; padding: 0 10px !important; font-size: 9.5px !important; }
+.theme-heroui .hu-grid tbody td { height: 50px !important; padding: 0 10px !important; font-size: 12px !important; }
+.theme-heroui .hu-id-cell { font-size: 11px !important; }
+.theme-heroui .hu-cust-cell::before { width: 26px; height: 26px; font-size: 10px; vertical-align: -8px; }
+.theme-heroui .hu-user-cell { font-size: 11px !important; }
+.theme-heroui .hu-user-cell::before { width: 22px; height: 22px; font-size: 8px; vertical-align: -7px; }
+.theme-heroui .hu-st { padding: 4px 8px; font-size: 9.5px; }
+.theme-heroui .hu-rowcheck { width: 16px; height: 16px; margin-right: 9px; }
+.theme-heroui .hu-row-more { width: 24px !important; height: 24px !important; }
+.theme-heroui .hu-row-more svg { width: 13px !important; height: 13px !important; }
+.theme-heroui .hu-result-bar { height: 52px; padding: 0 20px; }
+.theme-heroui .hu-found { font-size: 11px; }
+.theme-heroui .hu-selected { padding: 4px 9px; font-size: 9.5px; }
+.theme-heroui .hu-mini { height: 32px; padding: 0 10px; font-size: 10px; }
+.theme-heroui .pager { height: 54px; padding: 0 20px; font-size: 10px; }
+.theme-heroui .pager .pg { min-width: 28px; height: 28px; font-size: 9px; }
+.theme-heroui .hu-list-body > div { grid-template-columns: 320px minmax(0, 1fr) !important; }
+
+/* ---------- analytics ---------- */
+.theme-heroui .hu-analytics .hu-kpi-row > div { margin-top: 0; }
+.theme-heroui .hu-chart-row > div { display: grid !important; grid-template-columns: minmax(0, 1fr) 400px !important; gap: 16px !important; margin-top: 16px; }
+.theme-heroui .hu-chart-card, .theme-heroui .hu-channel-card { min-height: 380px; }
+.theme-heroui .hu-card-sub { margin-top: -6px; margin-bottom: 8px; color: #9b94ac; font-size: 11px; }
+.theme-heroui .hu-chart-card .hu-chart > div[data-chart] { height: 260px !important; }
+.theme-heroui .hu-doughnut > div[data-chart] { height: 220px !important; }
+.theme-heroui .hu-legend { margin-top: 6px; }
+.theme-heroui .hu-legend > div { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+.theme-heroui .hu-legend-item { color: #6f6785; font-size: 11px; }
+.theme-heroui .hu-analytics-bottom > div { display: grid !important; grid-template-columns: minmax(0, 1fr) 380px !important; gap: 16px !important; margin-top: 16px; }
+.theme-heroui .hu-insight {
+  padding: 12px 14px; border-left: 3px solid #c4b5fd; border-radius: 0 8px 8px 0;
+  background: #faf8ff; color: #4a435e; font-size: 11.5px; line-height: 1.6;
+}
+.theme-heroui .hu-insight + .hu-insight { margin-top: 8px; }
+.theme-heroui .hu-insight-up { border-left-color: #10b981; background: #f3fdf9; }
+.theme-heroui .hu-insight-warn { border-left-color: #f59e0b; background: #fffaf0; }
+.theme-heroui .hu-insight-info { border-left-color: #60a5fa; background: #f5f9ff; }
+.theme-heroui .hu-link-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 0; border: 0; background: none; color: #7c3aed;
+  font-size: 11.5px; font-weight: 600; cursor: pointer;
+}
+.theme-heroui .hu-link-btn:hover { color: #6d28d9; text-decoration: underline; }
+.theme-heroui .hu-data-table > div { display: grid !important; align-items: center; }
+.theme-heroui .hu-data-table > div > [data-node] { display: flex !important; align-items: center; min-height: 0 !important; margin: 0 !important; padding: 0 10px; border-bottom: 1px solid #f3eefb; }
+.theme-heroui .hu-data-table > div > [data-node] > .contents { display: block !important; width: 100%; }
+.theme-heroui .hu-data-table > div > [data-node] > .contents > div:first-child { display: none !important; }
+.theme-heroui .hu-data-table > div > [data-node] > .contents > div:last-child { display: block !important; min-height: 0 !important; }
+.theme-heroui .hu-data-table > div > .hu-dt-head { height: 40px; color: #9b94ac; font-size: 9.5px; font-weight: 600; letter-spacing: .06em; }
+.theme-heroui .hu-data-table > div > .hu-dt-cell { height: 46px; color: #4a435e; font-size: 12px; }
+.theme-heroui .hu-data-table > div > .hu-dt-strong { color: #1b1630; font-weight: 600; }
+.theme-heroui .hu-data-table .hu-tar { justify-content: flex-end; text-align: right; }
+.theme-heroui .hu-up { color: #047857; }
+.theme-heroui .hu-down { color: #be123c; }
+
+/* ---------- customers / products ---------- */
+.theme-heroui .hu-customers .hu-kpi-row > div,
+.theme-heroui .hu-products .hu-kpi-row > div { margin-top: 0; }
+.theme-heroui .hu-filter-horizontal { margin-top: 16px; margin-bottom: 16px; }
+.theme-heroui .hu-filter-horizontal > h2 { margin-bottom: 14px !important; }
+.theme-heroui .hu-filter-horizontal .hu-filter-fields > div { display: grid !important; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 12px; }
+.theme-heroui .hu-filter-horizontal .hu-filter-actions { margin-top: 12px; padding-top: 0; border-top: 0; }
+.theme-heroui .hu-customers-grid .hu-user-cell::before { width: 28px; height: 28px; font-size: 10px; vertical-align: -9px; margin-right: 8px; }
+.theme-heroui .hu-customers-grid td[data-node$="Amount"]::before,
+.theme-heroui .hu-products-grid td[data-node$="Amount"]::before { content: "¥"; margin-right: 1px; color: #6f6785; font-weight: 500; }
+.theme-heroui .hu-products-grid td[data-node$="Price"]::before { content: "¥"; margin-right: 1px; color: #6f6785; font-weight: 500; }
+
+/* ---------- reports ---------- */
+.theme-heroui .hu-reports .hu-kpi-row > div { margin-top: 0; }
+.theme-heroui .hu-templates { margin-top: 16px; }
+.theme-heroui .hu-report-grid > div { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.theme-heroui .hu-report-card {
+  position: relative; display: flex; flex-direction: column;
+  min-height: 180px; padding: 20px !important;
+  border: 1px solid #eae4f4 !important; border-radius: 16px !important;
+  background: #fcfaff !important; box-shadow: none !important;
+}
+.theme-heroui .hu-report-icon {
+  display: grid; width: 38px; height: 38px; place-items: center; margin-bottom: 12px;
+  border-radius: 11px; background: #f3e8ff; color: #7c3aed; font-size: 18px;
+}
+.theme-heroui .hu-report-title { color: #1b1630; font-size: 14px; font-weight: 700; }
+.theme-heroui .hu-report-desc { margin-top: 6px; color: #6f6785; font-size: 11.5px; line-height: 1.6; }
+.theme-heroui .hu-report-meta { margin-top: 10px; color: #9b94ac; font-family: "Cascadia Mono", monospace; font-size: 9.5px; }
+.theme-heroui .hu-report-card .hu-link-btn { margin-top: auto; padding-top: 10px; }
+.theme-heroui .hu-reports-bottom > div { display: grid !important; grid-template-columns: minmax(0, 1fr) 380px !important; gap: 16px !important; margin-top: 16px; }
+.theme-heroui .hu-simple-list > div { display: flex !important; flex-direction: column; }
+.theme-heroui .hu-simple-list > div > [data-node] { display: block !important; margin: 0 !important; }
+.theme-heroui .hu-simple-list > div > [data-node] > .contents { display: block !important; }
+.theme-heroui .hu-simple-list > div > [data-node] > .contents > div:first-child { display: none !important; }
+.theme-heroui .hu-simple-list > div > [data-node] > .contents > div:last-child { display: block !important; min-height: 0 !important; }
+.theme-heroui .hu-list-row { display: flex; align-items: center; min-height: 44px; border-bottom: 1px solid #f3eefb; color: #4a435e; font-size: 11.5px; }
+.theme-heroui .hu-list-row:last-child { border-bottom: 0; }
+.theme-heroui .hu-schedule::before { content: "◷"; margin-right: 8px; color: #7c3aed; }
+
+/* ---------- team ---------- */
+.theme-heroui .hu-team .hu-kpi-row > div { margin-top: 0; }
+.theme-heroui .hu-team-grid > div { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.theme-heroui .hu-member-card {
+  display: flex; flex-direction: column; align-items: flex-start;
+  padding: 20px !important; border: 1px solid #eae4f4 !important; border-radius: 16px !important;
+  background: #fcfaff !important; box-shadow: none !important;
+}
+.theme-heroui .hu-member-avatar {
+  display: grid; width: 48px; height: 48px; place-items: center;
+  border-radius: 50%; background: linear-gradient(145deg, #a78bfa, #6d28d9);
+  color: #fff; font-size: 16px; font-weight: 700;
+}
+.theme-heroui .hu-member-name { margin-top: 12px; color: #1b1630; font-size: 15px; font-weight: 700; }
+.theme-heroui .hu-member-role { margin-top: 3px; color: #7c3aed; font-size: 11px; font-weight: 600; }
+.theme-heroui .hu-member-mail { margin-top: 6px; color: #9b94ac; font-family: "Cascadia Mono", monospace; font-size: 9.5px; }
+.theme-heroui .hu-member-status { margin-top: 12px; padding: 4px 9px; border-radius: 99px; background: #ecfdf5; color: #047857; font-size: 9.5px; font-weight: 600; }
+.theme-heroui .hu-team-bottom > div { display: grid !important; grid-template-columns: minmax(0, 1fr) 380px !important; gap: 16px !important; margin-top: 16px; }
+.theme-heroui .hu-invite-url {
+  display: block; margin-top: 10px; padding: 10px 12px;
+  border: 1px solid #e9e1f7; border-radius: 9px; background: #fcfaff;
+  color: #7c3aed; font-family: "Cascadia Mono", monospace; font-size: 11px;
+}
+
+/* ---------- settings ---------- */
+.theme-heroui .hu-settings-body > div { display: grid !important; grid-template-columns: 240px minmax(0, 1fr) !important; gap: 16px !important; align-items: start; margin-top: 6px; }
+.theme-heroui .hu-settings-nav { padding: 12px !important; }
+.theme-heroui .hu-settings-nav > div { display: flex !important; flex-direction: column; gap: 2px; }
+.theme-heroui .hu-settings-nav > div > [data-node] { display: block !important; margin: 0 !important; }
+.theme-heroui .hu-settings-nav > div > [data-node] > .contents { display: block !important; }
+.theme-heroui .hu-settings-nav > div > [data-node] > .contents > div:first-child { display: none !important; }
+.theme-heroui .hu-settings-nav > div > [data-node] > .contents > div:last-child { display: block !important; min-height: 0 !important; }
+.theme-heroui .hu-settings-nav-item {
+  padding: 10px 12px; border-radius: 9px; color: #6f6785; font-size: 12px; cursor: pointer;
+}
+.theme-heroui .hu-settings-nav-item.is-active { background: #f3e8ff; color: #6d28d9; font-weight: 600; }
+.theme-heroui .hu-settings-form > div { display: flex !important; flex-direction: column; gap: 16px; }
+.theme-heroui .hu-settings-card { padding: 22px 24px !important; }
+.theme-heroui .hu-settings-card .hu-form-grid > div { display: grid !important; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+.theme-heroui .hu-check-list > div { display: flex !important; flex-direction: column; gap: 10px; }
+.theme-heroui .hu-check-list [data-node]:has(input.hu-check) { display: flex !important; align-items: center; margin: 0 !important; }
+.theme-heroui .hu-check-list [data-node]:has(input.hu-check) > .contents { display: flex !important; align-items: center; gap: 8px; }
+.theme-heroui .hu-check-list [data-node]:has(input.hu-check) > .contents > div:first-child { display: none !important; }
+.theme-heroui .hu-check-list [data-node]:has(input.hu-check) > .contents > div:last-child { display: block !important; min-height: 0 !important; }
+.theme-heroui .hu-check-list label span { font-size: 12px !important; color: #4a435e !important; }
+.theme-heroui .hu-settings-actions {
+  display: flex !important; justify-content: flex-end; gap: 8px; padding: 4px 0 0;
+}
+.theme-heroui .hu-settings-actions > .contents { display: flex; justify-content: flex-end; gap: 8px; }
+.theme-heroui .hu-settings .hu-btn-primary { min-width: 120px; }
+
+/* ---------- larger screens: keep the same apparent density ---------- */
+@media (min-width: 1680px) {
+  body.theme-heroui .hu-shell { zoom: 1.06; }
+}
+@media (min-width: 1900px) {
+  body.theme-heroui .hu-shell { zoom: 1.12; }
+}
+
+@media (max-width: 1100px) {
+  .theme-heroui .hu-mobile-btn { display: grid; }
+  .theme-heroui .hu-topbar-toggle { display: none; }
+  .theme-heroui .hu-sidebar { display: none; }
+  .theme-heroui .hu-main { margin-left: 0; padding: 0 20px 24px; }
+  body.hu-mobile-open .theme-heroui .hu-sidebar { display: flex; width: 264px; }
+  .theme-heroui .hu-chart-row > div,
+  .theme-heroui .hu-analytics-bottom > div,
+  .theme-heroui .hu-reports-bottom > div,
+  .theme-heroui .hu-team-bottom > div,
+  .theme-heroui .hu-settings-body > div { grid-template-columns: 1fr !important; }
+  .theme-heroui .hu-report-grid > div,
+  .theme-heroui .hu-team-grid > div { grid-template-columns: 1fr 1fr; }
+}
+
+/* page-specific card hooks (kept for future overrides) */
+.theme-heroui .hu-perf-card, .theme-heroui .hu-insight-card, .theme-heroui .hu-recent,
+.theme-heroui .hu-schedule-card, .theme-heroui .hu-role-card, .theme-heroui .hu-team-card,
+.theme-heroui .hu-invite-card, .theme-heroui .hu-perf-table { min-width: 0; }
+.theme-heroui .hu-perf-table { width: 100%; }
+
+/* ---------- tune: pages without spark charts ---------- */
+.theme-heroui .hu-analytics .hu-kpi,
+.theme-heroui .hu-customers .hu-kpi,
+.theme-heroui .hu-products .hu-kpi,
+.theme-heroui .hu-reports .hu-kpi,
+.theme-heroui .hu-team .hu-kpi { height: 162px; padding: 20px 22px !important; }
+.theme-heroui .hu-analytics .hu-kpi-value,
+.theme-heroui .hu-customers .hu-kpi-value,
+.theme-heroui .hu-products .hu-kpi-value,
+.theme-heroui .hu-reports .hu-kpi-value,
+.theme-heroui .hu-team .hu-kpi-value { font-size: 30px; }
+
+/* ---------- settings checkboxes ---------- */
+.theme-heroui .hu-settings-card [data-node]:has(input.hu-check) {
+  display: flex !important; flex-direction: row !important; align-items: center;
+  justify-content: flex-start !important; width: 100%; margin: 0 0 10px !important;
+}
+.theme-heroui .hu-settings-card [data-node]:has(input.hu-check) > .contents {
+  display: flex !important; flex-direction: row !important; align-items: center;
+  justify-content: flex-start !important; gap: 8px; width: 100%;
+}
+.theme-heroui .hu-settings-card [data-node]:has(input.hu-check) > .contents > div:first-child { display: none !important; }
+.theme-heroui .hu-settings-card [data-node]:has(input.hu-check) > .contents > div:last-child { display: block !important; min-height: 0 !important; width: auto; }
+.theme-heroui .hu-check-list > div { justify-items: start !important; align-items: flex-start; }
+.theme-heroui .hu-check-list label span { font-size: 12.5px !important; }
+.theme-heroui .hu-check input.hu-check { width: 17px; height: 17px; }
+
+/* ---------- popup scale ---------- */
+.theme-heroui .hu-popup-page { width: 760px; height: 640px; border-radius: 20px; }
+.theme-heroui .hu-modal-head { height: 72px; padding: 0 22px; }
+.theme-heroui .hu-modal-title { font-size: 16px; gap: 10px; }
+.theme-heroui .hu-modal-title::before { width: 34px; height: 34px; font-size: 16px; border-radius: 10px; }
+.theme-heroui .hu-modal-sub { margin-top: 3px; font-size: 9.5px; }
+.theme-heroui .hu-modal-close { width: 32px; height: 32px; font-size: 17px; }
+.theme-heroui .hu-popup-search { height: 60px; padding: 12px 22px 0; gap: 9px; }
+.theme-heroui .hu-popup-search input.hu-field,
+.theme-heroui .hu-popup-search select.hu-field { height: 40px !important; font-size: 11px !important; }
+.theme-heroui .hu-popup-search select.hu-field { width: 160px !important; font-size: 10.5px !important; }
+.theme-heroui .hu-popup-chips { height: 40px; padding: 7px 22px 0; gap: 7px; }
+.theme-heroui .hu-chip { height: 26px; padding: 0 10px; font-size: 9px; }
+.theme-heroui .hu-popup-listcard { margin: 8px 22px 0 !important; }
+.theme-heroui .hu-popup-grid thead th { height: 32px !important; font-size: 9px !important; }
+.theme-heroui .hu-popup-grid tbody td { height: 48px !important; font-size: 11px !important; }
+.theme-heroui .hu-popup-grid [data-node$="UserCd"] { font-size: 9.5px !important; }
+.theme-heroui .hu-modal-foot { height: 64px; padding: 0 22px; }
+.theme-heroui .hu-modal-foot .hu-btn { height: 36px; font-size: 11.5px; }
+.theme-heroui .hu-modal-selected { font-size: 10px; }
+
+/* ---------- mobile ---------- */
+@media (max-width: 1100px) {
+  body.theme-heroui.hu-mobile-open .hu-sidebar { display: flex; width: 264px; }
+}
+
+/* final density tune */
+.theme-heroui .hu-analytics .hu-kpi,
+.theme-heroui .hu-customers .hu-kpi,
+.theme-heroui .hu-products .hu-kpi,
+.theme-heroui .hu-reports .hu-kpi,
+.theme-heroui .hu-team .hu-kpi { height: 142px; }
+
+/* final home fit (keeps the larger typography while fitting 1080p) */
+.theme-heroui .hu-topbar { height: 64px; }
+.theme-heroui .hu-pagehead > div { margin: 6px 0 18px; }
+.theme-heroui .hu-sales { height: 310px; }
+.theme-heroui .hu-chart > div[data-chart] { height: 190px !important; }
+.theme-heroui .hu-ai { height: 310px; }
+.theme-heroui .hu-kpi { height: 215px; }
+.theme-heroui .hu-kpi .hu-spark { margin-top: 10px; }
+.theme-heroui .hu-activity, .theme-heroui .hu-quick { height: 215px; }
+.theme-heroui .hu-quick-list > div { height: 132px; }
+@media (max-width: 1100px) { html.hu-sidebar-collapsed .hu-main { margin-left: 0 !important; } }
+
+/* home: fit 1440x900 while keeping the larger type */
+.theme-heroui .hu-topbar { height: 60px; }
+.theme-heroui .hu-dash .hu-pagehead { height: 80px; }
+.theme-heroui .hu-pagehead > div { margin: 4px 0 16px; }
+.theme-heroui .hu-sales { height: 300px; }
+.theme-heroui .hu-chart > div[data-chart] { height: 182px !important; }
+.theme-heroui .hu-ai { height: 300px; }
+.theme-heroui .hu-kpi { height: 205px; }
+.theme-heroui .hu-kpi .hu-spark { margin-top: 8px; }
+.theme-heroui .hu-kpi-row > div { margin-top: 12px; }
+.theme-heroui .hu-bottom-row > div { margin-top: 12px; }
+.theme-heroui .hu-activity, .theme-heroui .hu-quick { height: 205px; }
+.theme-heroui .hu-act { min-height: 37px; }
+.theme-heroui .hu-quick-list > div { height: 126px; }
+.theme-heroui .hu-main { padding-bottom: 18px; }
+
+/* AI card: keep the footer clear of the stats at 900px */
+.theme-heroui .hu-ai { height: 310px; }
+.theme-heroui .hu-ai-headline { margin-top: 10px; font-size: 21px; }
+.theme-heroui .hu-ai-body { margin-top: 6px; font-size: 11.5px; line-height: 1.55; }
+.theme-heroui .hu-ai-actions { margin-top: 10px; }
+.theme-heroui .hu-ai-stats { margin-top: 10px; }
+.theme-heroui .hu-ai-foot { bottom: 12px; }

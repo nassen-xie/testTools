@@ -1,0 +1,115 @@
+// 商品（03 HeroUI Pro）
+Event Form.Load
+    &FilterCategory = "all"
+    &FilterStatus = "all"
+    &SortBy = "new"
+    loadProducts
+End Event
+
+Event btnSearch.Click
+    loadProducts
+End Event
+
+Event btnClear.Click
+    &Keyword.SetEmpty()
+    &FilterCategory = "all"
+    &FilterStatus = "all"
+    &SortBy = "new"
+    loadProducts
+End Event
+
+Event btnCsv.Click
+    Msg("商品の一覧を CSV に書き出しました")
+End Event
+
+Event btnNew.Click
+    Msg("新しい商品を登録します")
+End Event
+
+Event btnFilter.Click
+    Msg("絞り込み条件を追加します")
+End Event
+
+Event btnExport.Click
+    Msg("商品の一覧を書き出しました")
+End Event
+
+Event &Products.btnDetail.Click
+    Msg("商品の詳細を開きます")
+End Event
+
+Sub loadProducts
+    &Products.Clear()
+
+    &ProductsRow.ItemCd = "PLAN-ENT-01"
+    &ProductsRow.ItemNm = "エンタープライズプラン（年額）"
+    &ProductsRow.Category = "プラン"
+    &ProductsRow.Price = 180000.0
+    &ProductsRow.Stock = 999.0
+    &ProductsRow.Status = "販売中"
+    &ProductsRow.Amount = 180000.0
+    &Products.Add(&ProductsRow)
+
+    &ProductsRow.ItemCd = "PLAN-TEAM-01"
+    &ProductsRow.ItemNm = "チームプラン · 12シート"
+    &ProductsRow.Category = "プラン"
+    &ProductsRow.Price = 96500.0
+    &ProductsRow.Stock = 42.0
+    &ProductsRow.Status = "販売中"
+    &ProductsRow.Amount = 96500.0
+    &Products.Add(&ProductsRow)
+
+    &ProductsRow.ItemCd = "SEAT-ADD"
+    &ProductsRow.ItemNm = "追加シート"
+    &ProductsRow.Category = "追加機能"
+    &ProductsRow.Price = 3000.0
+    &ProductsRow.Stock = 8.0
+    &ProductsRow.Status = "在庫少"
+    &ProductsRow.Amount = 30000.0
+    &Products.Add(&ProductsRow)
+
+    &ProductsRow.ItemCd = "SVC-ONB"
+    &ProductsRow.ItemNm = "オンボーディング支援"
+    &ProductsRow.Category = "サービス"
+    &ProductsRow.Price = 15455.0
+    &ProductsRow.Stock = 0.0
+    &ProductsRow.Status = "在庫切れ"
+    &ProductsRow.Amount = 15455.0
+    &Products.Add(&ProductsRow)
+
+    &ProductsRow.ItemCd = "PLAN-START-01"
+    &ProductsRow.ItemNm = "スタータープラン"
+    &ProductsRow.Category = "プラン"
+    &ProductsRow.Price = 24800.0
+    &ProductsRow.Stock = 999.0
+    &ProductsRow.Status = "販売中"
+    &ProductsRow.Amount = 74800.0
+    &Products.Add(&ProductsRow)
+
+    &ProductsRow.ItemCd = "ADD-ANALYTICS"
+    &ProductsRow.ItemNm = "アナリティクス追加"
+    &ProductsRow.Category = "追加機能"
+    &ProductsRow.Price = 12000.0
+    &ProductsRow.Stock = 3.0
+    &ProductsRow.Status = "在庫少"
+    &ProductsRow.Amount = 61600.0
+    &Products.Add(&ProductsRow)
+
+    &ProductsRow.ItemCd = "SVC-SETUP"
+    &ProductsRow.ItemNm = "初回設定サポート"
+    &ProductsRow.Category = "サポート"
+    &ProductsRow.Price = 0.0
+    &ProductsRow.Stock = 999.0
+    &ProductsRow.Status = "販売中"
+    &ProductsRow.Amount = 0.0
+    &Products.Add(&ProductsRow)
+
+    &ProductsRow.ItemCd = "MOD-LOGI"
+    &ProductsRow.ItemNm = "物流モジュール"
+    &ProductsRow.Category = "追加機能"
+    &ProductsRow.Price = 42900.0
+    &ProductsRow.Stock = 0.0
+    &ProductsRow.Status = "在庫切れ"
+    &ProductsRow.Amount = 42900.0
+    &Products.Add(&ProductsRow)
+End Sub

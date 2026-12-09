@@ -1,0 +1,29 @@
+// 設定（03 HeroUI Pro）
+Event Form.Load
+    &WorkspaceName = "Keystone Inc."
+    &Domain = "keystone.io"
+    &Timezone = "Asia/Tokyo"
+    &Language = "ja"
+    &NotifyEmail = True
+    &NotifyDesktop = True
+    &WeeklyReport = False
+    &TwoFactor = True
+    &SessionTimeout = "60"
+    &ApiKey = "ks_live_8f2a91c4d7e3b6a0"
+End Event
+
+Event btnSave.Click
+    Msg("設定を保存しました")
+End Event
+
+Event btnSaveTop.Click
+    Msg("設定を保存しました")
+End Event
+
+Event btnCancel.Click
+    Msg("変更をキャンセルしました")
+End Event
+
+Event btnRegenerate.Click
+    Msg("APIキーを再生成しました")
+End Event

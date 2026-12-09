@@ -4,9 +4,14 @@
 //   グループ：Group(名前, アイコン)。中の項目は &グループ.Children.Add(…)（グループの中にグループも置ける）。最初は閉じていて、クリックで開閉する
 Sub Call
     &Menu.Clear()
-    &Menu.Add(Screen("HomeHeroUI", "ホーム", "🏠"))
-    &Menu.Add(Screen("HomeHeroUIOrders", "受注一覧", "📋"))
-    &Menu.Add(Screen("HomeHeroUIOrderNew", "受注登録", "➕"))
+    &Menu.Add(Screen("HomeHeroUI", "概要", "🏠"))
+    &Menu.Add(Screen("HomeHeroUIAnalytics", "分析", "📈"))
+    &Menu.Add(Screen("HomeHeroUIOrders", "受注", "📋"))
+    &Menu.Add(Screen("HomeHeroUICustomers", "顧客", "👥"))
+    &Menu.Add(Screen("HomeHeroUIProducts", "商品", "📦"))
+    &Menu.Add(Screen("HomeHeroUIReports", "レポート", "📄"))
+    &Menu.Add(Screen("HomeHeroUITeam", "チーム", "👤"))
+    &Menu.Add(Screen("HomeHeroUISettings", "設定", "⚙"))
 End Sub
 
 // 画面の項目：画面ID・名前・アイコン（URL は /画面ID）

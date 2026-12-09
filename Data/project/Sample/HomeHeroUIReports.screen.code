@@ -1,0 +1,36 @@
+// レポート（03 HeroUI Pro）
+Event btnTemplate.Click
+    Msg("テンプレート一覧を開きます")
+End Event
+
+Event btnNew.Click
+    Msg("新しいレポートを作成します")
+End Event
+
+Event btnSchedule.Click
+    Msg("スケジュールを追加します")
+End Event
+
+Event Rc1Open.Click
+    Msg("売上サマリーを開きます")
+End Event
+
+Event Rc2Open.Click
+    Msg("顧客分析を開きます")
+End Event
+
+Event Rc3Open.Click
+    Msg("受注状況を開きます")
+End Event
+
+Event Rc4Open.Click
+    Msg("商品パフォーマンスを開きます")
+End Event
+
+Event Rc5Open.Click
+    Msg("チーム稼働を開きます")
+End Event
+
+Event Rc6Open.Click
+    Msg("カスタムレポートを作成します")
+End Event

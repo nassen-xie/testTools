@@ -4,8 +4,8 @@
   "baseLayout": "WebPageLayoutForPopup",
   "baseTemplate": "ThemeHeroUIPopup",
   "popup": true,
-  "popupWidth": "660px",
-  "popupHeight": "560px",
+  "popupWidth": "760px",
+  "popupHeight": "640px",
   "variables": [
     {
       "logicalName": "検索条件",

@@ -1,0 +1,62 @@
+// チーム（03 HeroUI Pro）
+Event Form.Load
+    loadMembers
+End Event
+
+Event btnInvite.Click
+    Msg("メンバー招待の画面を開きます")
+End Event
+
+Event btnSetting.Click
+    Msg("チーム設定を開きます")
+End Event
+
+Event btnCopy.Click
+    Msg("招待リンクをコピーしました")
+End Event
+
+Sub loadMembers
+    &Members.Clear()
+
+    &MembersRow.UserCd = "U-0001"
+    &MembersRow.UserNm = "佐藤 健"
+    &MembersRow.Role = "オーナー / セールス"
+    &MembersRow.Mail = "sato@keystone.io"
+    &MembersRow.Status = "オンライン"
+    &Members.Add(&MembersRow)
+
+    &MembersRow.UserCd = "U-0002"
+    &MembersRow.UserNm = "田中 美咲"
+    &MembersRow.Role = "セールス"
+    &MembersRow.Mail = "tanaka@keystone.io"
+    &MembersRow.Status = "オンライン"
+    &Members.Add(&MembersRow)
+
+    &MembersRow.UserCd = "U-0003"
+    &MembersRow.UserNm = "中村 亮"
+    &MembersRow.Role = "カスタマーサクセス"
+    &MembersRow.Mail = "nakamura@keystone.io"
+    &MembersRow.Status = "オンライン"
+    &Members.Add(&MembersRow)
+
+    &MembersRow.UserCd = "U-0004"
+    &MembersRow.UserNm = "山本 葵"
+    &MembersRow.Role = "サポート"
+    &MembersRow.Mail = "yamamoto@keystone.io"
+    &MembersRow.Status = "30分前"
+    &Members.Add(&MembersRow)
+
+    &MembersRow.UserCd = "U-0005"
+    &MembersRow.UserNm = "鈴木 一郎"
+    &MembersRow.Role = "エンジニア"
+    &MembersRow.Mail = "suzuki@keystone.io"
+    &MembersRow.Status = "2時間前"
+    &Members.Add(&MembersRow)
+
+    &MembersRow.UserCd = "U-0006"
+    &MembersRow.UserNm = "高橋 花子"
+    &MembersRow.Role = "マーケティング"
+    &MembersRow.Mail = "takahashi@keystone.io"
+    &MembersRow.Status = "オンライン"
+    &Members.Add(&MembersRow)
+End Sub

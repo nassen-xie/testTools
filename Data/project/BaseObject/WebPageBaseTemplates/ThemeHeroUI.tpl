@@ -7,6 +7,7 @@
     <title th:replace="${title}">タイトル</title>
     <link rel="stylesheet" th:href="@{/css/BaseStylesheet.css}"/>
     <th:block th:replace="~{parts/stylesheets :: links}"/>
+    <script th:inline="none">try{if(localStorage.getItem('hu.sidebar')==='collapsed'||new URLSearchParams(location.search).get('sidebar')==='rail')document.documentElement.classList.add('hu-sidebar-collapsed');}catch(e){}</script>
 </head>
 <body class="theme-heroui theme-boardui">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -27,6 +28,8 @@
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-collapse" viewBox="0 0 24 24"><path d="M14 6 8 12l6 6"/><path d="M20 4v16"/></symbol>
 </svg>
 
 <div class="hu-glow hu-g1"></div>
@@ -35,35 +38,35 @@
 <div class="hu-grid-bg"></div>
 
 <div class="hu-shell">
-    <aside class="hu-sidebar">
+    <aside class="hu-sidebar" id="huSidebar">
         <a class="hu-brand" th:href="@{/HomeHeroUI}">
             <span class="hu-orb"></span>
             <span class="hu-brand-name">keystone</span>
             <span class="hu-brand-pro">プロ</span>
         </a>
 
-        <div class="hu-workspace">
+        <div class="hu-workspace" title="Keystone Inc.">
             <span class="hu-workspace-avatar">K</span>
             <span class="hu-workspace-text"><strong>Keystone Inc.</strong><small>エンタープライズ ワークスペース</small></span>
             <svg class="hu-ico xs"><use href="#i-chev"/></svg>
         </div>
 
-        <div class="hu-search"><svg class="hu-ico"><use href="#i-search"/></svg><span>検索または AI に質問</span><kbd>⌘K</kbd></div>
+        <div class="hu-search" title="検索または AI に質問"><svg class="hu-ico"><use href="#i-search"/></svg><span>検索または AI に質問</span><kbd>⌘K</kbd></div>
 
         <p class="hu-nav-label">一般</p>
         <nav class="hu-nav">
-            <a th:href="@{/HomeHeroUI}" th:classappend="${activeScreen == 'HomeHeroUI'} ? ' is-active' : ''"><svg class="hu-ico"><use href="#i-home"/></svg>概要</a>
-            <a href="#" class="is-muted"><svg class="hu-ico"><use href="#i-chart"/></svg>分析</a>
-            <a th:href="@{/HomeHeroUIOrders}" th:classappend="${activeScreen == 'HomeHeroUIOrders' or activeScreen == 'HomeHeroUIDetail' or activeScreen == 'HomeHeroUIOrderNew' or activeScreen == 'HomeHeroUIOrderEdit'} ? ' is-active' : ''"><svg class="hu-ico"><use href="#i-cart"/></svg>受注<b class="hu-badge">12</b></a>
-            <a href="#" class="is-muted"><svg class="hu-ico"><use href="#i-users"/></svg>顧客</a>
-            <a href="#" class="is-muted"><svg class="hu-ico"><use href="#i-box"/></svg>商品</a>
-            <a href="#" class="is-muted"><svg class="hu-ico"><use href="#i-doc"/></svg>レポート</a>
+            <a th:href="@{/HomeHeroUI}" title="概要" data-label="概要" th:classappend="${activeScreen == 'HomeHeroUI'} ? ' is-active' : ''"><svg class="hu-ico"><use href="#i-home"/></svg><span class="hu-nav-text">概要</span></a>
+            <a th:href="@{/HomeHeroUIAnalytics}" title="分析" data-label="分析" th:classappend="${activeScreen == 'HomeHeroUIAnalytics'} ? ' is-active' : ''"><svg class="hu-ico"><use href="#i-chart"/></svg><span class="hu-nav-text">分析</span></a>
+            <a th:href="@{/HomeHeroUIOrders}" title="受注" data-label="受注" th:classappend="${activeScreen == 'HomeHeroUIOrders' or activeScreen == 'HomeHeroUIDetail' or activeScreen == 'HomeHeroUIOrderNew' or activeScreen == 'HomeHeroUIOrderEdit'} ? ' is-active' : ''"><svg class="hu-ico"><use href="#i-cart"/></svg><span class="hu-nav-text">受注</span><b class="hu-badge">12</b></a>
+            <a th:href="@{/HomeHeroUICustomers}" title="顧客" data-label="顧客" th:classappend="${activeScreen == 'HomeHeroUICustomers'} ? ' is-active' : ''"><svg class="hu-ico"><use href="#i-users"/></svg><span class="hu-nav-text">顧客</span></a>
+            <a th:href="@{/HomeHeroUIProducts}" title="商品" data-label="商品" th:classappend="${activeScreen == 'HomeHeroUIProducts'} ? ' is-active' : ''"><svg class="hu-ico"><use href="#i-box"/></svg><span class="hu-nav-text">商品</span></a>
+            <a th:href="@{/HomeHeroUIReports}" title="レポート" data-label="レポート" th:classappend="${activeScreen == 'HomeHeroUIReports'} ? ' is-active' : ''"><svg class="hu-ico"><use href="#i-doc"/></svg><span class="hu-nav-text">レポート</span></a>
         </nav>
 
         <p class="hu-nav-label">ワークスペース</p>
         <nav class="hu-nav">
-            <a href="#" class="is-muted"><svg class="hu-ico"><use href="#i-team"/></svg>チーム</a>
-            <a href="#" class="is-muted"><svg class="hu-ico"><use href="#i-settings"/></svg>設定</a>
+            <a th:href="@{/HomeHeroUITeam}" title="チーム" data-label="チーム" th:classappend="${activeScreen == 'HomeHeroUITeam'} ? ' is-active' : ''"><svg class="hu-ico"><use href="#i-team"/></svg><span class="hu-nav-text">チーム</span></a>
+            <a th:href="@{/HomeHeroUISettings}" title="設定" data-label="設定" th:classappend="${activeScreen == 'HomeHeroUISettings'} ? ' is-active' : ''"><svg class="hu-ico"><use href="#i-settings"/></svg><span class="hu-nav-text">設定</span></a>
         </nav>
 
         <div class="hu-side-foot">
@@ -82,13 +85,20 @@
 
     <div class="hu-main">
         <header class="hu-topbar">
+            <button type="button" class="hu-mobile-btn" id="huMobileBtn" aria-label="メニュー"><svg class="hu-ico"><use href="#i-menu"/></svg></button>
+            <button type="button" class="hu-topbar-toggle" id="huSidebarToggle" aria-label="サイドバーを折りたたむ" title="サイドバーを折りたたむ"><svg class="hu-ico"><use href="#i-collapse"/></svg></button>
             <span class="hu-crumb">ワークスペース <i>/</i>
                 <b th:text="${activeScreen == 'HomeHeroUI' ? '概要'
+                    : activeScreen == 'HomeHeroUIAnalytics' ? '分析'
                     : activeScreen == 'HomeHeroUIOrders' ? '受注一覧'
                     : activeScreen == 'HomeHeroUIDetail' ? '受注詳細'
                     : activeScreen == 'HomeHeroUIOrderNew' ? '受注登録'
                     : activeScreen == 'HomeHeroUIOrderEdit' ? '受注編集'
-                    : activeScreen == 'CustomerMasterList' ? '顧客' : '概要'}">概要</b>
+                    : activeScreen == 'HomeHeroUICustomers' ? '顧客'
+                    : activeScreen == 'HomeHeroUIProducts' ? '商品'
+                    : activeScreen == 'HomeHeroUIReports' ? 'レポート'
+                    : activeScreen == 'HomeHeroUITeam' ? 'チーム'
+                    : activeScreen == 'HomeHeroUISettings' ? '設定' : '概要'}">概要</b>
             </span>
             <div class="hu-top-right">
                 <span class="hu-status"><i></i>すべてのシステムが正常</span>
@@ -104,6 +114,28 @@
 //<![CDATA[
 (() => {
   const text = el => (el.textContent || '').trim();
+  // サイドバーの折りたたみ（状態を保存する）。折りたたみ中も hover で項目名を表示する
+  const root = document.documentElement;
+  const toggle = document.getElementById('huSidebarToggle');
+  const syncSidebar = () => {
+    const collapsed = root.classList.contains('hu-sidebar-collapsed');
+    if (!toggle) return;
+    toggle.title = collapsed ? 'サイドバーを開く' : 'サイドバーを折りたたむ';
+    toggle.setAttribute('aria-label', toggle.title);
+    toggle.setAttribute('aria-expanded', String(!collapsed));
+  };
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      root.classList.toggle('hu-sidebar-collapsed');
+      try { localStorage.setItem('hu.sidebar', root.classList.contains('hu-sidebar-collapsed') ? 'collapsed' : 'open'); } catch (e) {}
+      syncSidebar();
+    });
+  }
+  syncSidebar();
+  const mobileBtn = document.getElementById('huMobileBtn');
+  if (mobileBtn) {
+    mobileBtn.addEventListener('click', () => document.body.classList.toggle('hu-mobile-open'));
+  }
   // 顧客名の先頭 1 文字を丸いアバターにする
   document.querySelectorAll('td[data-node$="CustomerCD"]').forEach(td => {
     const name = text(td);
@@ -124,7 +156,9 @@
   document.querySelectorAll('td[data-node$="Status"]').forEach(td => {
     const value = text(td);
     if (!value || td.closest('.hu-order-form')) return;
-    const kind = value.indexOf('完了') >= 0 ? 'done' : value.indexOf('保留') >= 0 ? 'hold' : 'prog';
+    const done = /完了|契約中|販売中|オンライン/.test(value);
+    const hold = /保留|解約|在庫切れ|停止/.test(value);
+    const kind = done ? 'done' : hold ? 'hold' : 'prog';
     const chip = document.createElement('span');
     chip.className = ['hu-st', 'hu-st-' + kind].join(' ');
     chip.textContent = value;
@@ -132,7 +166,7 @@
     td.replaceChildren(chip);
   });
   // 一覧の金額・チェック・行
-  document.querySelectorAll('.hu-list td[data-node$="Amount"]').forEach(td => td.classList.add('hu-amt-cell'));
+  document.querySelectorAll('.hu-grid td[data-node$="Amount"]').forEach(td => td.classList.add('hu-amt-cell'));
   document.querySelectorAll('.hu-list td[data-node$="EstimateCD"]').forEach(td => {
     td.insertAdjacentHTML('afterbegin', '<span class="hu-rowcheck"></span>');
     td.classList.add('hu-id-cell');
